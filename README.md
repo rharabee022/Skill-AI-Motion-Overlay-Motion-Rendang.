@@ -1,0 +1,164 @@
+# motionrendang 🍛
+
+Skill motion design punya Rhara. Dipakai buat:
+
+- **Animasi desain**: halaman Canva, foto produk, teks, dan brand jadi video MP4 (kinetic type, product showcase, transisi brand).
+- **Overlay konten**: teks, stiker, dan emoji yang bergerak di atas video talking-head (TikTok/IG), dalam versi green screen, preview, dan transparan.
+- **Sound effect**: pop, swoosh, ding, dan detak timer yang disintesis sendiri (bebas hak cipta).
+
+Semua video dirender dari halaman HTML. Tiap frame difoto pakai Chrome, lalu disatukan jadi video oleh ffmpeg.
+
+---
+
+## Isi repo
+
+```
+motionrendang/
+├── SKILL.md                 # instruksi skill untuk Claude (gaya, aturan gerak, aturan dari Rhara)
+├── README.md
+├── requirements.txt
+├── engine/
+│   ├── render.py            # render HTML → MP4 / green screen / preview / MOV transparan / still
+│   └── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
+├── fonts/                   # Archivo Black, DM Sans, Crimson Text, Montserrat (lisensi OFL)
+└── examples/
+    ├── contoh-overlay-des-w1/        # overlay brand Desember week 1 (4 konten)
+    │   ├── overlay.html             # ?c=1 (1 Des), ?c=2 (3 Des), ?c=3 (4 Des), ?c=4 (5 Des)
+    │   └── sfx_*.json               # daftar sound effect per konten
+    └── contoh-feed-06okt/
+        └── index.html               # animasi feed "06 Okt" hal. 19–21 (butuh foto, lihat catatan)
+```
+
+---
+
+## Instalasi (sekali aja)
+
+Butuh **Python 3.10+**, **ffmpeg**, dan **Google Chrome** (atau Chromium).
+
+```bash
+# 1. clone repo
+git clone <url-repo-kamu> motionrendang
+cd motionrendang
+
+# 2. install library Python
+pip install -r requirements.txt
+
+# 3. kalau Chrome belum ada di komputer, pakai Chromium bawaan Playwright
+python -m playwright install chromium
+
+# 4. cek ffmpeg
+ffmpeg -version
+```
+
+Cara install ffmpeg kalau belum ada:
+- macOS: `brew install ffmpeg`
+- Windows: `winget install ffmpeg`
+- Linux: `sudo apt install ffmpeg`
+
+---
+
+## Cara pakai
+
+### 1. Cek tampilan dulu (still/gambar)
+
+Render beberapa detik tertentu jadi PNG buat ngecek layout:
+
+```bash
+python engine/render.py examples/contoh-overlay-des-w1/overlay.html chk/des01 \
+  --mode stills --query c=1 --times 1.5,7,15
+```
+
+### 2. Render overlay (green screen + preview)
+
+```bash
+python engine/render.py examples/contoh-overlay-des-w1/overlay.html out/des01 \
+  --mode overlay --query c=1 --preview-bg foto_contoh.jpg
+```
+
+Hasilnya:
+- `out/des01_GREENSCREEN.mp4`: buat CapCut (chroma key hijau)
+- `out/des01_PREVIEW.mp4`: overlay di atas foto contoh, buat dicek atau dikirim ke atasan
+
+Tambahin `--alpha` kalau mau versi transparan `out/des01_ALPHA.mov` (ProRes 4444, sekitar 60MB, cocok buat CapCut desktop atau Premiere).
+
+### 3. Tambah sound effect
+
+```bash
+python engine/sfx.py examples/contoh-overlay-des-w1/sfx_1_01des_spill-katalog.json out/des01_SFX.wav \
+  --mux out/des01_GREENSCREEN.mp4 out/des01_PREVIEW.mp4
+```
+
+Hasilnya `out/des01_SFX.wav`, `out/des01_GREENSCREEN_SFX.mp4`, dan `out/des01_PREVIEW_SFX.mp4`.
+
+Isi file JSON sound:
+
+```json
+{"duration": 17, "events": [[0.15, "popS"], [1.2, "pop"], [4.4, "swipeOut"]]}
+```
+
+Sound yang tersedia: `pop`, `popS` (pop kecil), `swipe`, `swipeOut`, `thump`, `nope` (bunyi "salah" yang lembut), `ding`, `twinkle`, `bubble` (notif), `tick` (detak timer).
+
+### 4. Render animasi halaman (non-overlay)
+
+```bash
+python engine/render.py examples/contoh-feed-06okt/index.html out/feed06okt \
+  --mode video --size 1080x1350 --dur 13.6
+```
+
+> Catatan: contoh `contoh-feed-06okt` butuh foto `ph19.jpg`, `ph20.jpg`, dan `ph21.jpg` di folder yang sama. Foto itu nggak ikut di-commit. Pakai foto asli resolusi penuh dari Canva biar hasilnya tajam.
+
+### Semua opsi `render.py`
+
+| Opsi | Fungsi |
+|---|---|
+| `--mode video / overlay / stills` | jenis output |
+| `--size 1080x1920` | ukuran kanvas (story/TikTok 1080x1920, feed 1080x1350) |
+| `--fps 30` | frame per detik |
+| `--dur 17` | durasi detik (default diambil dari `setup()` di HTML) |
+| `--query c=2` | parameter ke halaman, misal pilih konten ke-2 |
+| `--times 1,5,9` | detik yang mau difoto (mode stills) |
+| `--preview-bg foto.jpg` | latar buat file PREVIEW |
+| `--alpha` | ikut bikin MOV transparan |
+| `--chrome /path/chrome` | lokasi Chrome kalau nggak ketemu otomatis |
+
+---
+
+## Pakai di CapCut
+
+1. Masukin video asli sebagai track utama.
+2. Pilih **Overlay**, lalu **Tambah overlay**, terus pilih file `_GREENSCREEN_SFX.mp4`.
+3. Pilih **Chroma key** (Hapus warna), terus tap warna hijau. Intensity sekitar 10–20 biasanya udah bersih.
+4. Atur posisi atau ukuran layer kalau overlay nutupin muka talent.
+5. Volume sound bisa diatur di klip overlay. Kalau mau diatur terpisah, pakai file `_GREENSCREEN.mp4` (tanpa suara) dan masukin `_SFX.wav` sebagai audio sendiri.
+
+---
+
+## Pasang sebagai skill Claude
+
+- **Claude.ai:** Settings, lalu Capabilities, lalu Skills. Upload folder ini (atau zip yang isinya `SKILL.md`).
+- **Claude Code:** copy folder ini ke `~/.claude/skills/motionrendang/`, jadi isinya `~/.claude/skills/motionrendang/SKILL.md`.
+
+Cara manggilnya: `/motionrendang` lalu brief-nya, misalnya `/motionrendang overlay brand Desember week 2`.
+
+---
+
+## Bikin overlay baru (alur kerja)
+
+1. Ambil isi konten (Hook, Script, Caption) dari Content Calendar.
+2. **Konfirmasi semua teks overlay ke Rhara dulu** lewat form yang bisa diedit. Teks baru dipakai setelah disetujui.
+3. Copy `examples/contoh-overlay-des-w1/overlay.html`, lalu ubah teks dan timing di bagian `C[1]` sampai `C[4]`.
+4. Cek pakai `--mode stills`, render `--mode overlay`, tambah sound pakai `sfx.py`.
+
+Aturan gaya (lengkapnya di `SKILL.md`):
+- Warna boleh banyak asal selaras (biru denim + aksen kuning/coral/pink + krem + navy).
+- Font ada tiga, masing-masing punya peran: Archivo Black (judul), DM Sans (label), Crimson Italic (1 kata aksen).
+- Jangan pakai "#1 / #2" atau tulisan aneh lain tanpa konfirmasi.
+- Jangan pakai emoji tangan menunjuk (bisa kebaca jari tengah). Ganti panah bulat.
+- Gerak commercial tapi santai: nggak bikin pusing, nggak ada guncangan atau kedip.
+
+---
+
+## Lisensi
+
+- Kode: milik Rhara (Ira Sarimadhani).
+- Font di `fonts/`: SIL Open Font License, file lisensinya ada di folder yang sama.
