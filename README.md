@@ -19,7 +19,8 @@ motionrendang/
 ├── requirements.txt
 ├── engine/
 │   ├── render.py            # render HTML → MP4 / green screen / preview / MOV transparan / still
-│   └── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
+│   ├── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
+│   └── openverse_sfx.py     # cari & download SFX rekaman asli (CC0) dari Openverse + file kredit
 ├── vendor/
 │   └── gsap.min.js          # GSAP 3.12.5, dipakai mode sinematik (offline, tanpa CDN)
 ├── fonts/                   # Archivo Black, Anton, DM Sans, Crimson Text, Lora Italic, Montserrat (lisensi OFL)
@@ -102,6 +103,16 @@ Isi file JSON sound:
 ```
 
 Sound yang tersedia: `pop`, `popS` (pop kecil), `swipe`, `swipeOut`, `thump`, `nope` (bunyi "salah" yang lembut), `ding`, `twinkle`, `bubble` (notif), `tick` (detak timer).
+
+### 3b. Pakai SFX rekaman asli (Openverse, CC0)
+
+Butuh internet. Nggak perlu API key.
+
+```bash
+python engine/openverse_sfx.py whoosh pop click "camera shutter" ding --out sfx --max-ms 800
+```
+
+Hasilnya file `.wav` per suara plus `sfx/CREDITS.txt` (judul, pembuat, lisensi, link). Semua CC0, jadi aman buat konten jualan. Taruh di detik yang sama dengan animasinya, volume sekitar -13 sampai -17 dB biar nggak nutupin suara.
 
 ### 4. Render animasi halaman (non-overlay)
 

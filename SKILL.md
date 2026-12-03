@@ -165,6 +165,9 @@ When the result goes into CapCut instead of being rendered, point Rhara to the m
 - Every visible event gets a soft SFX, generated with numpy (`engine/sfx.py`, no downloads): `pop`/`popS` (card, emoji, label appears), `swipe`/`swipeOut` (hook in/out, card exits), `thump` (big title), `nope` (soft "wrong" for don't-cards), `ding` (check / result), `twinkle` (sparkles), `bubble` (comment/notification), `tick` (each countdown second).
 - Event list = the same timestamps used in `render(t)`; keep it in a JSON next to the overlay. Peak ≈ -6 dBFS so it sits under the voice-over.
 - Deliver `_SFX.wav` separately plus muxed `_PREVIEW_SFX.mp4` / `_GREENSCREEN_SFX.mp4`. Background music: suggest CapCut's licensed library; if Rhara gives a track, snap pops to its beats.
+- **Real recordings (preferred when the network is on):** `python engine/openverse_sfx.py whoosh pop click --out sfx/` searches Openverse (no API key, CC0 only), downloads short previews as 48 kHz wav and writes `CREDITS.txt`. Anonymous calls are rate-limited (~1 request/s, HTTP 429 if faster). Pick short takes (whoosh 0.4–0.5s, pop/click 0.1–0.25s, notif 0.3–0.7s, ding ~0.5s, thud trimmed to 0.6s with a fade) and mix at -13 to -17 dB per event. Always deliver the credits file.
+- Event map that worked (brand 11 Des): card in → pop/bubble at the overshoot peak; check tick → click; phone/photo beat → camera shutter; every scene transition → whoosh; punch word / object landing → trimmed thud; logo reveal → ding; chat mockup → bubble per sent message, soft clicks while "mengetik...", notif when the reply lands. Duck SFX ×0.6 while Rhara speaks. Say plainly that Claude can't hear the mix and ask her to check by ear.
+- earshot (Leonxlnx) can make/judge sounds, but installing it was blocked in the sandbox; don't rely on it.
 
 ## 11. Cinematic mode: GSAP + Bang Motion rules
 Use for full-frame pieces (showreels, explainers, feed/promo videos, openers) or whenever Rhara picks "sinematik" in the intake. Overlay mode (section 8) keeps the sticker look; borrow only the motion-blur and easing ideas there, and keep blur light so the chroma key stays clean. Rules adapted from the MIT-licensed Bang Motion skill (Bang Tutorial); approved by Rhara after the "Kinetic sebelum vs sesudah" test (`examples/kinetic-gsap/`).
@@ -243,3 +246,13 @@ Audio: no music unless Rhara gives a track; if given, detect onsets (RMS diff pe
 - No pointing-hand emoji (can read as a middle finger) — use round arrow badges. Check face emoji expressions read correctly (worried ≠ angry: brows rise toward the center).
 - Keep Rhara's own typing exactly as she wrote it in the form (spacing, "!!", spelling).
 - No system emoji anywhere (also not in showreels); draw icons as SVG.
+- Rhara's GitHub repo (rharabee022/Skill-AI-Motion-Overlay-Motion-Rendang., branch main) mirrors this skill + engine; push to it only after she confirms.
+
+## 12. Editing Rhara's own footage (cut + inserts)
+When she sends a raw video and says "cut aja, yang penting jangan sampai dihapus semua":
+- Map the footage first: 2 fps tile sheet for beats, a grid still (red lines every 200 px) for face/product position, RMS per 0.1 s for where she speaks (often only the first seconds). Match it to the content-calendar row for that date (hook, script beats, caption).
+- Keep every beat she filmed; trim long holds and place 2–3s full-frame cinematic inserts (section 11) between beats, plus an end card. Let inserts cover the tail of one shot and the head of the next, so the base edit is mostly straight cuts of her clip. Unseen parts of a shot (covered by an insert) can be reused later, e.g. as live footage behind the end card.
+- Build: base edit with ffmpeg trim/concat, then one HTML page rendered as transparent PNG → `qtrle` .mov (opaque during inserts, stickers over footage), overlay onto the base, keep her audio.
+- **Check the base length against the motion timeline** (`ffprobe -count_frames`); pad with `tpad=stop_mode=clone` so the end card is never cut off (the WA number went missing once).
+- Text and picture must tell the same thing: "contohnya supplier jeans satu ini" needs the visual to point at brand (arrow → PX card → iris into the store shot), not a generic icon. Compute iris/mask centers from the element's on-screen rect (`getBoundingClientRect`) while the camera rig moves.
+- End cards need a payoff, not a static hold. Chat-app ending that worked: phone mockup (PX avatar + WA number in the header, image bubble cropped from her footage, skeleton bubbles without text, "mengetik...", ticks turn blue), then zoom out: the coral background fades while the phone shrinks to 60% and floats over live store footage, and a cream WA pill with the number pops below it. No real app logo.
