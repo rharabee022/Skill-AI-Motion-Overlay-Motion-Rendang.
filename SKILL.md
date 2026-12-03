@@ -1,6 +1,6 @@
 ---
-name: motionrendang
-description: Rhara's motion-design style: animate designs (Canva pages, product photos, text, brand) into MP4s, and make transparent/green-screen motion overlays for talking-head content. Use when asked for motionrendang, to animate a design, or for content overlays.
+name: "motionrendang"
+description: "Rhara's motion-design style: animate designs (Canva pages, product photos, text, brand) into MP4s, and make transparent/green-screen motion overlays for talking-head content. Use when asked for motionrendang, to animate a design, or for content overlays."
 ---
 
 # motionrendang
@@ -10,6 +10,17 @@ Rhara's motion style, learned from 5 reference videos (a text-animation explaine
 Reply to Rhara in Indonesian (casual).
 
 ## Workflow
+
+0. **Style intake (always ask first).** Before storyboarding or building, ask Rhara with an editable form widget (skip any question she already answered in the chat):
+   - **Gaya visual** (pick 1–2): Stiker/kartu ceria · Editorial minimal / font lockup (big serif/script + small sans tucked under, white, no box) · Kinetic typography slam · Caption karaoke per kata · UI/app mockup (notif, chat, poll, checklist, typing, tap) · Infografis/angka (counter, progress, split-flap, VS card, timeline) · Shape-morph/abstrak pastel · Neon/dark glow · Product showcase · Scrapbook/kolase (kertas, selotip, doodle draw-on) · Bold brand band/wipe · Lower third ala berita/dokumenter · Retro/Y2K (grain, glitch ringan).
+   - **Energi gerak**: kalem · sedang · heboh.
+   - **Font pairing**: Poppins full · Montserrat Black + Poppins · Archivo Black + DM Sans + serif italic aksen · serif italic besar + sans kecil (lockup) · font upload dari Rhara (TTF/OTF).
+   - **Palet**: brand brand (denim, krem, butter, coral, pink) · dark mode · pastel · custom (minta kode warna).
+   - **Preset In/Out CapCut**: aku pilihkan (beda tiap scene) · Rhara pilih per scene.
+   - **Sinkron audio**: upload VO/musik · belum ada (timing perkiraan).
+   - **Posisi**: upload b-roll/screenshot biar kartu nggak nutup muka.
+   - **Mesin**: klasik render(t) (overlay stiker) · sinematik GSAP + Bang Motion (section 11).
+   Then show storyboard images, then the overlay-text form, then render.
 
 1. **Get the source.** Usually a Canva design + page numbers ("06 Okt feed hal 19–21").
    - `search-designs` (sort modified_descending) → find by title.
@@ -102,10 +113,78 @@ Use when Rhara wants overlays for her own videos (e.g. brand TikTok/IG). Approac
 (`-c:v prores_ks -profile:v 4444 -qscale:v 12` for the alpha output.) Never use green in the overlay palette.
 - Placeholders the plan leaves open (model names, numbers) stay generic and are flagged in the reply.
 
-## 9. Sound effects (synthesized, copyright-free)
+## 9. CapCut In/Out preset library (from Rhara's preset pack)
+Measured from the keyframes of Rhara's CapCut preset pack (Drive folder "In" 42 presets, "Out" 14 presets + Tutorial_Preset_Animation_In_Out_CapCut_v4.pdf). When Rhara names a preset ("pakai Rotate Zoom in", "out bounce up"), reproduce it with these numbers. Mirrored versions (Left/Right, Up/Down) use the same numbers with the sign flipped.
+
+Unit conversion for a 1080×1920 stage: CapCut PositionX 1.0 = 540px, PositionY 1.0 = 960px, and CapCut +Y is UP (so CSS translateY = −Y×960). CapCut scale 1.22 in these presets is the resting size: use scale relative to it (0.404 → 0.33×). Curve names: "Rebound In" = ease into an overshoot point, "Rebound Out" = settle back with a soft spring, "Circular Ease" ≈ circOut. A curve name belongs to the segment that ends at that keyframe.
+
+Shared habits worth copying even when no preset is named:
+- The fade is offset from the move: alpha starts 0.17–0.5s AFTER the movement starts and finishes at or before the overshoot peak, so the element is already moving when it appears.
+- Bounces use 3 keyframes: start → overshoot past rest → rest. The overshoot is 25–45% of the travel, in the opposite direction.
+- In-animations last 0.6–1.25s; out-animations last 0.53s and start about 1.1s before the clip ends.
+- Out fades are faster than the move (0.3–0.37s) and "2" variants hold full opacity for 0.2s before fading.
+- Out-bounces anticipate: move 0.2s the opposite way first, then shoot out.
+
+IN presets (t in seconds from clip start):
+| Preset | Move | Fade |
+|---|---|---|
+| Basic Up/Down | y +121px→0 (Up rises from below), 0.03→0.60, Rebound Out | 0→1 over 0.03→0.60, very fast start |
+| Keyboard / Blur / Star (Up/Down) | same as Basic + per-char text anim: Typewriter 0.5s, Blur Fade-In 0.77s, Star Emphasis 1.0s | as Basic |
+| Basic Zoom In / Zoom Out | scale 0.33× (or 1.88×) → 1, 0→1.07, circOut | 0.17→1.07 |
+| Light Zoom In/Out | Basic Zoom + per-char "Firefly River-In" 1.0s | as Basic Zoom |
+| Left/Right Basic | x ±440px→0, 0→1.07, circOut | 0.17→1.07 |
+| Left/Right Hazy, Keyboard | Left/Right Basic + per-char Hazy Drop 1.27s / Typewriter 1.07s | as Basic |
+| Up/Down Long | y ±475px→0, 0→1.07, circOut (+ "Line Up": per-char Peppy Lineup 1.03s) | 0.17→1.07 |
+| Left/Right Bounce – Fast | x ±215px → ∓74px at 0.67 → 0 at 1.07 | 0.37→1.07 |
+| Left/Right Bounce – Fade | x ±172px → ∓104px at 0.70 → 0 at 1.00 + per-char Fade In 1.0s | via text anim |
+| Up/Down Bounce (Basic/Peppy) | y −158px → +94px at 0.50 (cubic) → −84px at 0.80 → 0 at 1.07 (damped spring); Peppy adds Peppy Lineup | 0.30→0.50 |
+| Rotate Up/Down | rot 19°→−19° at 0.63→0 at 1.07; y −203px→+112px→0; scale 0.65×→1 (0.63→1.07) | 0.37→0.63 |
+| Rotate Zoom in | scale 0.55×→1.47× at 0.73→1 at 1.07; rot 0→15.6°→0 | 0.53→0.73 |
+| Left/Right Bounce it up | x ±266px→∓98px at 0.73→0 at 1.07; rot −8.4°→14.5°→0; slight y lift | 0.50→0.73 |
+| Tap Zoom in | scale 1.41×→0.43× at 0.80 (press) → 1 at 1.10 (pop) | 0.63→0.80 |
+| Zoom Bounce it | scale 0.29×→1.65× at 0.80→1 at 1.10 | 0.67→0.80 |
+| Fall Bounce down | y +154px→+106px at 0.87→0 at 1.23; rot 0→−12.6°→0 | 0.73→0.87 |
+| Swing Bounce Up | y +154px→−108px at 0.87→0 at 1.23; rot →9.5°→0 | 0.73→0.87 |
+| Zoom Out – Up/Down | y −153px→+79px at 0.83→0 at 1.20; a backing shape scales 0.96×→0.63× (0.5→1.27, cubic) | 0.43→0.83 |
+
+OUT presets (relative to out start; total 0.53s):
+| Preset | Move | Fade |
+|---|---|---|
+| Up/Down 1 | y ±180px, circOut 0.53s | 1→0 over 0→0.33 |
+| Left/Right 1 | x ±242px, circOut 0.53s | 1→0 over 0→0.37 |
+| Up/Down/Left/Right 2 | same move | hold 0.2s, then 1→0 by 0.37 |
+| Bounce Up/Down | anticipate y ∓73px (0→0.2), then ±147px (0.2→0.53, Rebound Out) | hold to 0.2, 0 by 0.43 |
+| Bounce Left/Right | anticipate x ∓133px (0→0.23), then ±200px (→0.53) | hold to 0.23, 0 by 0.43 |
+| Zoom in / Zoom out | scale 1→1.54× / 1→0.72×, circOut 0.53s | 0→0.30–0.37 |
+
+Per-char text anims: rebuild them in HTML (Typewriter = chars appear L→R with caret; Blur Fade-In = per-char unblur+fade; Hazy Drop = per-char drop from above with blur; Peppy Lineup = per-char rise with small overshoot, staggered; Firefly River-In = chars twinkle in with a glow pass; Star Emphasis = star sparkles burst on the word). Keep the blur light in overlay mode so the chroma key stays clean.
+
+When the result goes into CapCut instead of being rendered, point Rhara to the matching preset name and the install steps from her PDF (CapCut ≥ 9.2.0 Beta Test 7, paste the preset folders into …/Combination/Presets via Settings → Preset save path, use Copy/Paste Attributes and "Stretch to fit" for Out presets).
+
+## 10. Sound effects (synthesized, copyright-free)
 - Every visible event gets a soft SFX, generated with numpy (`engine/sfx.py`, no downloads): `pop`/`popS` (card, emoji, label appears), `swipe`/`swipeOut` (hook in/out, card exits), `thump` (big title), `nope` (soft "wrong" for don't-cards), `ding` (check / result), `twinkle` (sparkles), `bubble` (comment/notification), `tick` (each countdown second).
 - Event list = the same timestamps used in `render(t)`; keep it in a JSON next to the overlay. Peak ≈ -6 dBFS so it sits under the voice-over.
 - Deliver `_SFX.wav` separately plus muxed `_PREVIEW_SFX.mp4` / `_GREENSCREEN_SFX.mp4`. Background music: suggest CapCut's licensed library; if Rhara gives a track, snap pops to its beats.
+
+## 11. Cinematic mode: GSAP + Bang Motion rules
+Use for full-frame pieces (showreels, explainers, feed/promo videos, openers) or whenever Rhara picks "sinematik" in the intake. Overlay mode (section 8) keeps the sticker look; borrow only the motion-blur and easing ideas there, and keep blur light so the chroma key stays clean. Rules adapted from the MIT-licensed Bang Motion skill (Bang Tutorial); approved by Rhara after the "Kinetic sebelum vs sesudah" test (`examples/kinetic-gsap/`).
+
+**Engine.** Load GSAP locally (`vendor/gsap.min.js`, copy it next to the HTML; CDNs are blocked in the sandbox). Build one `gsap.timeline({paused:true})`, use `immediateRender:false` on every `fromTo`, pad the end with `tl.set({},{},DUR)`, and expose `window.render=t=>{tl.seek(t,false); …per-frame extras…}` so `engine/render.py` works unchanged. Everything must be a function of t: no `Math.random()` at render time, no CSS animations.
+
+**Write a style brief first** (in the reply, 3–5 lines): mood, palette roles, font pair, camera plan, transition per cut. Then code.
+
+**Anti-PPT rules (it is a video, not slides):**
+- Never a static background. Pick one: slow gradient drift, grain texture (`feTurbulence`, offset stepped ~12×/s from t), giant ghost word scrolling at 5–10% opacity, soft blobs. Use ≥2 layers (bg + texture/ghost).
+- Camera rig: a `CAM={s,fx,fy}` proxy tweened by the timeline; the world layer gets `translate+scale` each frame, clamped to the frame edges, plus ±0.5–1% breathing (sine). Change shot size between scenes (wide → medium → close-up); cut on a jump (`tl.set`) then ease back out, or push into the text as the transition.
+- Every cut uses a different transition from the menu: whip/wipe with blur, circle reveal, push-through (camera zooms into the text while the next bg floods), rack focus (old layer scales down + blurs + fades), panel rising from an edge, rotateY card flip, mask reveal (logo/photo through a growing `clip-path`). Overlap: the next scene starts before the old one has finished leaving.
+- Text: sentence case, weight 500–600 for body, no default end period, one accent word per line (serif italic or highlight bar). Caps display (Anton/Archivo Black) only for one short punch line. Minimum sizes on 1080 wide: body ≥ 44px, headline ≥ 96px.
+- Split text into chars (wrap words in `white-space:nowrap` spans). Entrances `power4.out` 0.7–0.9s with stagger 0.025–0.035s; exits `power2.in` 0.3–0.4s, stagger 0.01s. Vary entry direction per scene (up, left, scale-down from 1.25).
+- Directional motion blur: a per-group SVG filter `<feGaussianBlur stdDeviation="x y">` with a widened filter box (x/y −70%, w/h 240%); tween the deviation from 30–55 → 0 on enter and 0 → 45–55 on exit along the travel axis (other axis ≈ 8%).
+- Contrast: text on a background "pocket" with luminance ≤25% or ≥80%; check stills for this.
+- Highlight bar: set its initial `scaleX:0` and rotation with `gsap.set`, not in CSS (GSAP overwrites the CSS transform).
+- Logo reveal: white rounded card opening with `clipPath: circle(0%→75%)` while the logo inside settles from scale 1.4 / −6° to 1 / 0°; address line tracks in (`letterSpacing 0.5em→0.02em`).
+- Check: contact sheet of stills at each scene + mid-transition, then a 3fps tile sheet of the MP4; read every word for typos before sending.
+- When Rhara compares versions, deliver a side-by-side (`hstack`, 540×960 each, labelled "SEBELUM / SESUDAH").
 
 ## Render engine
 
@@ -155,7 +234,12 @@ Audio: no music unless Rhara gives a track; if given, detect onsets (RMS diff pe
 - Ignore platform end-cards (TikTok outro) in reference videos — they are not material.
 - When animating a character illustration: keep the original design as-is, only add supplementary effects on top.
 - Don't reproduce third-party brand logos from the references.
+- Vary the motion every time: each new video/theme gets its own motion set — never fall back to one favourite entrance (e.g. pop + small bounce on every card). Within one video, give each scene a different In and Out preset from section 9; across videos pick a dominant motion family that fits the theme (playful/plot twist → bouncy & rotate; edukasi/tips → slides, wipes, line reveals; promo/CTA → zoom & tap). List which preset goes on which scene before rendering. Cap big-overshoot presets (e.g. Zoom Bounce it 1.65×) on large cards so they never leave the frame.
+- When a VO file is given, sync every card entrance, stamp, highlight and chip to the VO (detect phrase timing from silences) and start entrances early enough that the card is fully visible when its phrase starts.
+- Poll/voting cards that the VO asks as a question stay unanswered: highlight each option as it is spoken, then a "?" — never a tap that picks one.
+- Don't draw clothing (jeans/jacket) as stickers; use the real brand logo (vector) and neutral icons (chat bubble, sparkles) instead.
 - Overlay text approval: before rendering, show EVERY text that will appear as an editable form widget (one field per element, prefilled) and render only after Rhara submits it. Placeholders from the content plan (model names, results, proof) must be flagged.
 - No "#1 / #2" style numbering or other unusual typing unless Rhara confirms it first (use words like "PERTAMA", or icons instead of numbers when she asks).
 - No pointing-hand emoji (can read as a middle finger) — use round arrow badges. Check face emoji expressions read correctly (worried ≠ angry: brows rise toward the center).
 - Keep Rhara's own typing exactly as she wrote it in the form (spacing, "!!", spelling).
+- No system emoji anywhere (also not in showreels); draw icons as SVG.

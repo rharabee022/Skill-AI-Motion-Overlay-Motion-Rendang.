@@ -20,13 +20,18 @@ motionrendang/
 ├── engine/
 │   ├── render.py            # render HTML → MP4 / green screen / preview / MOV transparan / still
 │   └── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
-├── fonts/                   # Archivo Black, DM Sans, Crimson Text, Montserrat (lisensi OFL)
+├── vendor/
+│   └── gsap.min.js          # GSAP 3.12.5, dipakai mode sinematik (offline, tanpa CDN)
+├── fonts/                   # Archivo Black, Anton, DM Sans, Crimson Text, Lora Italic, Montserrat (lisensi OFL)
 └── examples/
     ├── contoh-overlay-des-w1/        # overlay brand Desember week 1 (4 konten)
     │   ├── overlay.html             # ?c=1 (1 Des), ?c=2 (3 Des), ?c=3 (4 Des), ?c=4 (5 Des)
     │   └── sfx_*.json               # daftar sound effect per konten
-    └── contoh-feed-06okt/
-        └── index.html               # animasi feed "06 Okt" hal. 19–21 (butuh foto, lihat catatan)
+    ├── contoh-feed-06okt/
+    │   └── index.html               # animasi feed "06 Okt" hal. 19–21 (butuh foto, lihat catatan)
+    └── kinetic-gsap/
+        ├── index.html               # demo mode sinematik: kinetic typography 10 detik (GSAP + aturan Bang Motion)
+        └── logo.svg
 ```
 
 ---
@@ -107,6 +112,16 @@ python engine/render.py examples/contoh-feed-06okt/index.html out/feed06okt \
 
 > Catatan: contoh `contoh-feed-06okt` butuh foto `ph19.jpg`, `ph20.jpg`, dan `ph21.jpg` di folder yang sama. Foto itu nggak ikut di-commit. Pakai foto asli resolusi penuh dari Canva biar hasilnya tajam.
 
+### 5. Mode sinematik (GSAP + aturan Bang Motion)
+
+Buat video full-frame yang lebih luwes: huruf masuk per karakter dengan motion blur, kamera virtual yang zoom dan bernapas, transisi beda tiap scene, dan background yang selalu bergerak.
+
+```bash
+python engine/render.py examples/kinetic-gsap/index.html out/kinetic --mode video --size 1080x1920
+```
+
+Cara kerjanya: animasi disusun di satu timeline GSAP yang di-pause, lalu `render(t)` memanggil `tl.seek(t)` per frame. Jadi engine yang sama tetap dipakai. Aturan lengkapnya ada di `SKILL.md` bagian 11.
+
 ### Semua opsi `render.py`
 
 | Opsi | Fungsi |
@@ -162,3 +177,11 @@ Aturan gaya (lengkapnya di `SKILL.md`):
 
 - Kode: milik Rhara (Ira Sarimadhani).
 - Font di `fonts/`: SIL Open Font License, file lisensinya ada di folder yang sama.
+
+---
+
+## Kredit
+
+- [GSAP](https://gsap.com) 3.12.5 (`vendor/gsap.min.js`), dipakai sesuai lisensi standar GSAP yang gratis.
+- Aturan mode sinematik diadaptasi dari skill **Bang Motion** oleh Bang Tutorial (lisensi MIT).
+- Font: lisensi SIL Open Font License, lihat `fonts/OFL-*.txt`.
