@@ -328,8 +328,8 @@ window.render=function(t){
   }
 
   // ---------- S4 : price 18.5 - 22.8 ----------
-  show('s4',t>18.45&&t<22.8);
-  if(t>18.45&&t<22.8){
+  show('s4',t>18.45&&t<22.62);
+  if(t>18.45&&t<22.62){
     const wi=P(t,18.45,.55,'expoOut'); $('s4').style.transform=`translateX(${1300*(1-wi)}px)`; setBlur(4,Math.min(55,vel(t,18.45,.55,'expoOut')*25),0); $('s4').style.filter=wi<.99?'url(#mb4)':'none';
     // normal label + price: Basic Down
     const k1=P(t,18.85,.6,'circOut'); $('s4ln').style.transform=`translateY(${lerp(-121,0,k1)}px)`; $('s4ln').style.opacity=P(t,18.88,.5,'lin');
