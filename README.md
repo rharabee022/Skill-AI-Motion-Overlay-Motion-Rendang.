@@ -30,10 +30,31 @@ motionrendang/
     │   └── sfx_*.json               # daftar sound effect per konten
     ├── contoh-feed-06okt/
     │   └── index.html               # animasi feed "06 Okt" hal. 19–21 (butuh foto, lihat catatan)
-    └── kinetic-gsap/
-        ├── index.html               # demo mode sinematik: kinetic typography 10 detik (GSAP + aturan Bang Motion)
-        └── logo.svg
+    ├── kinetic-gsap/
+    │   ├── index.html               # demo mode sinematik: kinetic typography 10 detik (GSAP + aturan Bang Motion)
+    │   └── logo.svg
+    └── igs-content-planner/         # IG Story jualan 28 dtk: UI mockup app asli, harga, CTA + placeholder logo/link
+        ├── template.html + text.json + build.py   # teks diedit di text.json, lalu build.py → index.html
+        ├── ui/*.png                 # screenshot app asli (dirender dari HTML-nya, bukan digambar ulang)
+        ├── sfx/*.wav + CREDITS.txt  # SFX rekaman asli CC0 (Openverse/Freesound)
+        └── sfx_mix.py               # taruh SFX di timeline, whoosh pas di titik potong
 ```
+
+---
+
+## Penting: skill ini butuh internet (buat Claude)
+
+Kalau dipakai di Claude (claude.ai / app), Claude perlu akses internet dari "komputer kerjanya" untuk ambil repo ini (GSAP, engine, font) dan download SFX rekaman asli. Kalau diblokir, hasilnya tetap jadi tapi pakai cadangan (mesin render bikinan sendiri + SFX sintetis yang kurang natural).
+
+Cara nyalain (akun pribadi Pro/Max):
+1. Buka **Settings → Capabilities**.
+2. Nyalakan **Use the internet while making files**.
+3. Di **Allowed websites** klik **Manage** → **Which sites to allow**:
+   - paling aman: **None**, lalu **Add a website**: `github.com`, `api.openverse.org`, `cdn.freesound.org`
+   - paling gampang: **Any website**
+4. Mulai **chat baru** (pengaturan biasanya kebaca di chat baru).
+
+Akun Team/Enterprise: minta admin atur di **Organization settings → Capabilities** (Allow network egress + Domain allowlist).
 
 ---
 
@@ -113,6 +134,19 @@ python engine/openverse_sfx.py whoosh pop click "camera shutter" ding --out sfx 
 ```
 
 Hasilnya file `.wav` per suara plus `sfx/CREDITS.txt` (judul, pembuat, lisensi, link). Semua CC0, jadi aman buat konten jualan. Taruh di detik yang sama dengan animasinya, volume sekitar -13 sampai -17 dB biar nggak nutupin suara.
+
+### 3c. Contoh IG Story jualan (UI mockup + harga + CTA)
+
+```bash
+cd examples/igs-content-planner
+python build.py                                   # text.json → index.html
+mkdir -p out
+python ../../engine/render.py index.html out/igs --mode video --size 1080x1920   # 28 dtk (dari setup())
+python sfx_mix.py out/igs_SFX.wav                 # SFX CC0, whoosh pas di titik potong
+ffmpeg -i out/igs.mp4 -i out/igs_SFX.wav -c:v copy -c:a aac -shortest out/igs_SFX.mp4
+```
+
+Highlight di belakang teks diukur dari bentuk huruf asli (`alignBar()`), jadi selalu presisi walau teksnya diganti.
 
 ### 4. Render animasi halaman (non-overlay)
 

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Mont';src:url('../../fonts/Montserrat%5Bwght%5D.ttf');font-weight:100 900}
+@font-face{font-family:'Pop';src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf'),url('../../fonts/DMSans%5Bopsz,wght%5D.ttf');font-weight:500}
+@font-face{font-family:'Pop';src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'),url('../../fonts/DMSans%5Bopsz,wght%5D.ttf');font-weight:600}
+@font-face{font-family:'Pop';src:url('file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'),url('../../fonts/DMSans%5Bopsz,wght%5D.ttf');font-weight:700}
+html,body{margin:0;padding:0;background:#FFF5FA}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FFF5FA;font-family:'Pop';color:#3A2430}
+.abs{position:absolute}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.center{left:0;width:1080px;text-align:center}
+.disp{font-family:'Mont';font-weight:900;letter-spacing:-0.02em;line-height:1}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block;will-change:transform}
+.feat{text-wrap:balance}
+.mask{overflow:hidden;padding:0 20px 14px}
+.pill{display:inline-block;border-radius:999px}
+.ph{border:5px dashed rgba(58,36,48,.45);color:rgba(58,36,48,.6);font-family:'Pop';font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.blob{position:absolute;width:760px;height:760px;border-radius:50%}
+</style></head>
+<body>
+<div style="position:absolute;left:-9999px;top:0"><span style="font-family:Mont;font-weight:900">Aa</span><span style="font-family:Pop;font-weight:500">Aa</span><span style="font-family:Pop;font-weight:600">Aa</span><span style="font-family:Pop;font-weight:700">Aa</span></div>
+<div id="stage">
+  <div id="bgbase" class="full"></div>
+  <div class="blob" id="b1" style="background:radial-gradient(circle,#FFB3DE 0%,rgba(255,179,222,0) 68%)"></div>
+  <div class="blob" id="b2" style="background:radial-gradient(circle,#FFB6C1 0%,rgba(255,182,193,0) 68%)"></div>
+  <div class="blob" id="b3" style="background:radial-gradient(circle,#FFFFFF 0%,rgba(255,255,255,0) 66%)"></div>
+  <div id="ghost" class="abs disp" style="top:700px;left:0;font-size:330px;color:#FF69B4;opacity:.07;white-space:nowrap;transform-origin:0 0"></div>
+  <svg class="full" style="opacity:.09;mix-blend-mode:multiply" width="1080" height="1920">
+    <filter id="grain"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="1080" height="1920" filter="url(#grain)"/>
+  </svg>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="mb1" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur id="mb1g" stdDeviation="0 0"/></filter>
+      <filter id="mb2" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur id="mb2g" stdDeviation="0 0"/></filter>
+      <filter id="mb3" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur id="mb3g" stdDeviation="0 0"/></filter>
+      <filter id="mb4" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur id="mb4g" stdDeviation="0 0"/></filter>
+      <filter id="mb5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur id="mb5g" stdDeviation="0 0"/></filter>
+      <filter id="mb6" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur id="mb6g" stdDeviation="0 0"/></filter>
+    </defs>
+  </svg>
+
+  <div id="world" class="full" style="transform-origin:0 0">
+
+    <!-- hero shape (S2 circle -> S3 laptop bezel) -->
+    <div id="echo" class="abs" style="border:6px solid #FF69B4;box-sizing:border-box"></div>
+    <div id="hero" class="abs"></div>
+
+    <div id="s1" class="scene">
+      <div id="s1label" class="abs center" style="top:560px"><span class="pill" style="background:#fff;border:4px solid #FFB3DE;padding:16px 38px;font-weight:600;font-size:40px"></span></div>
+      <div id="s1l1" class="abs center disp" style="top:700px;font-size:92px"></div>
+      <div id="s1l2" class="abs center disp" style="top:825px;font-size:118px"></div>
+      <div id="s1l3wrap" class="abs center" style="top:985px;height:200px">
+        <div id="s1bar" class="abs" style="background:#FF69B4;border-radius:28px;height:190px;transform-origin:0 50%"></div>
+        <div id="s1l3" class="abs center disp" style="top:22px;font-size:150px;color:#fff"></div>
+      </div>
+    </div>
+
+    <div id="s2" class="scene">
+      <div id="s2logo" class="abs ph" style="left:430px;top:290px;width:220px;height:220px;border-radius:50%;font-size:28px;line-height:1.2"></div>
+      <div id="s2kick" class="abs center" style="top:600px;font-size:54px;font-weight:600"></div>
+      <div class="abs center mask" style="top:690px;left:-20px"><div id="s2p1" class="disp" style="font-size:200px"></div></div>
+      <div id="s2p2wrap" class="abs center" style="top:905px;height:210px">
+        <div id="s2bar" class="abs" style="background:#fff;border-radius:30px;height:200px;transform-origin:0 50%"></div>
+        <div id="s2p2" class="abs center disp" style="top:8px;font-size:200px;color:#3A2430"></div>
+      </div>
+      <div id="s2sub" class="abs center" style="top:1190px"><span class="pill" style="background:#3A2430;color:#fff;padding:20px 48px;font-weight:600;font-size:50px"></span></div>
+    </div>
+
+    <div id="s3" class="scene">
+      <div id="s3head" class="abs center" style="top:300px;height:300px">
+        <div id="s3check" class="abs" style="left:490px;top:0;width:100px;height:100px">
+          <svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF69B4"/><path id="s3tick" d="M29 52 L44 66 L72 36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+        </div>
+        <div id="f1" class="abs center disp feat" style="top:125px;font-size:68px;line-height:1.08"></div>
+        <div id="f2" class="abs center disp feat" style="top:125px;font-size:68px;line-height:1.08"></div>
+        <div id="f3" class="abs center disp feat" style="top:125px;font-size:68px;line-height:1.08"></div>
+        <div id="f4" class="abs center disp feat" style="top:125px;font-size:68px;line-height:1.08"></div>
+      </div>
+      <div id="screen" class="abs" style="left:60px;top:686px;width:960px;height:628px;overflow:hidden;border-radius:14px;background:#fff">
+        <img id="sc1" class="abs" src="ui/calendar.png" style="left:0;top:0;width:960px;height:628px">
+        <img id="sc2" class="abs" src="ui/list.png" style="left:0;top:0;width:960px;height:628px">
+        <img id="sc3" class="abs" src="ui/analytics.png" style="left:0;top:0;width:960px;height:628px">
+        <img id="sc4" class="abs" src="ui/new.png" style="left:0;top:0;width:960px;height:628px">
+        <svg id="cursor" class="abs" width="70" height="80" viewBox="0 0 70 80" style="left:0;top:0"><path d="M6 4 L6 62 L22 48 L33 72 L45 66 L34 43 L56 43 Z" fill="#3A2430" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+        <div id="ripple" class="abs" style="width:80px;height:80px;border-radius:50%;border:6px solid #FF69B4;box-sizing:border-box"></div>
+      </div>
+      <div id="base" class="abs" style="left:10px;top:1332px;width:1060px;height:36px;background:#5A3A4C;border-radius:0 0 40px 40px"></div>
+      <div id="s3note" class="abs center" style="top:1440px"><span class="pill" style="background:#fff;border:4px solid #FFB3DE;padding:16px 36px;font-weight:600;font-size:42px;display:inline-flex;align-items:center;gap:16px">
+        <svg width="44" height="44" viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="7" fill="#FF69B4"/><path d="M3 16H41M3 29H41M17 16V41" stroke="#fff" stroke-width="4"/></svg><span id="s3notetx"></span></span></div>
+    </div>
+
+    <div id="s4" class="scene">
+      <div id="s4ln" class="abs center" style="top:520px;font-size:50px;font-weight:600;color:rgba(58,36,48,.7)"></div>
+      <div id="s4oldwrap" class="abs center" style="top:600px;height:170px">
+        <div id="s4old" class="abs center disp" style="top:0;font-size:150px;color:rgba(58,36,48,.75)"></div>
+        <svg id="s4strike" class="abs" width="620" height="120" viewBox="0 0 620 120" style="left:230px;top:20px"><path d="M10 95 L610 25" stroke="#FF69B4" stroke-width="18" stroke-linecap="round" pathLength="1"/></svg>
+      </div>
+      <div id="dots" class="abs" style="left:0;top:0"></div>
+      <div id="s4pill" class="abs center" style="top:900px"><span class="pill" style="background:#FF69B4;color:#fff;padding:18px 46px;font-weight:700;font-size:52px"></span></div>
+      <svg id="s4burst" class="abs" width="1080" height="700" viewBox="0 0 1080 700" style="left:0;top:1000px"></svg>
+      <div id="s4new" class="abs center disp" style="top:1030px;font-size:330px;color:#3A2430"></div>
+    </div>
+
+    <div id="s5" class="scene">
+      <div id="s5logo" class="abs ph" style="left:440px;top:280px;width:200px;height:200px;border-radius:50%;font-size:26px;line-height:1.2"></div>
+      <div id="s5c1" class="abs center disp" style="top:580px;font-size:112px"></div>
+      <div id="s5c2wrap" class="abs center" style="top:715px;height:140px">
+        <div id="s5bar" class="abs" style="background:#fff;border-radius:24px;height:132px;transform-origin:0 50%"></div>
+        <div id="s5c2" class="abs center disp" style="top:20px;font-size:92px;color:#3A2430"></div>
+      </div>
+      <svg id="s5arrow" class="abs" width="300" height="260" viewBox="0 0 300 260" style="left:690px;top:870px">
+        <path id="s5arrowp" d="M60 20 C 210 40, 250 150, 150 225" fill="none" stroke="#3A2430" stroke-width="12" stroke-linecap="round" pathLength="1"/>
+        <path id="s5arrowh" d="M118 196 L150 228 L182 192" fill="none" stroke="#3A2430" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+      </svg>
+      <div id="s5ring" class="abs" style="left:150px;top:1080px;width:780px;height:240px;border-radius:44px;border:6px solid #fff;box-sizing:border-box"></div>
+      <div id="s5link" class="abs ph" style="left:160px;top:1090px;width:760px;height:220px;border-radius:36px;font-size:40px;background:rgba(255,255,255,.55);gap:14px">
+        <svg width="50" height="50" viewBox="0 0 50 50"><path d="M21 29 L29 21 M18 24 l-5 5 a7 7 0 0 0 10 10 l5-5 M32 26 l5-5 a7 7 0 0 0-10-10 l-5 5" fill="none" stroke="rgba(58,36,48,.6)" stroke-width="5" stroke-linecap="round"/></svg><span id="s5linktx"></span>
+      </div>
+      <div id="s5bio" class="abs center" style="top:1370px;font-size:44px;font-weight:500"></div>
+      <div id="s5handle" class="abs center" style="top:1450px"><span class="pill" style="background:#3A2430;color:#fff;padding:16px 44px;font-weight:700;font-size:48px"><span id="s5ht"></span><span id="caret" style="display:inline-block;width:5px;height:48px;background:#FFB3DE;margin-left:6px;vertical-align:-6px"></span></span></div>
+    </div>
+  </div>
+
+  <div id="flood" class="abs" style="border-radius:50%"></div>
+</div>
+<script>
+const TXT=/*TXT*/;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const E={lin:x=>x,expoOut:x=>x>=1?1:1-Math.pow(2,-10*x),expoIn:x=>x<=0?0:Math.pow(2,10*x-10),
+ expoInOut:x=>x<=0?0:x>=1?1:x<.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2,
+ cubicInOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, circOut:x=>Math.sqrt(1-Math.pow(x-1,2)),
+ cubicOut:x=>1-Math.pow(1-x,3), cubicIn:x=>x*x*x,
+ backOut:x=>{const c1=1.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},
+ sineInOut:x=>-(Math.cos(Math.PI*x)-1)/2, power4Out:x=>1-Math.pow(1-x,4), power2In:x=>x*x};
+const P=(t,s,d,e='expoOut')=>E[e](clamp((t-s)/d));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const vel=(t,s,d,e)=>Math.abs(P(t+1/60,s,d,e)-P(t-1/60,s,d,e))*30;
+// keyframe track: [[t,v,ease],...]
+function track(kf,t){ if(t<=kf[0][0]) return kf[0][1]; for(let i=1;i<kf.length;i++){const [t1,v1,e]=kf[i];const [t0,v0]=kf[i-1]; if(t<=t1){ if(t1===t0) return v1; return lerp(v0,v1,E[e||'cubicInOut']((t-t0)/(t1-t0)));}} return kf[kf.length-1][1];}
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],k))).join(',')})`}
+function split(el,text){el.innerHTML='';const cs=[];text.split(' ').forEach((w,wi,arr)=>{const ws=document.createElement('span');ws.className='w';[...w].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;ws.appendChild(c);cs.push(c)});el.appendChild(ws);if(wi<arr.length-1)el.appendChild(document.createTextNode(' '))});return cs;}
+function fit(el,maxW){const ow=el.style.width;el.style.width='auto';el.style.whiteSpace='nowrap';const w=el.offsetWidth;el.style.width=ow;if(w>maxW){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*maxW/w)+'px'}}
+function show(id,on){$(id).style.display=on?'block':'none'}
+function setBlur(n,x,y){$('mb'+n+'g').setAttribute('stdDeviation',`${x.toFixed(2)} ${y.toFixed(2)}`)}
+const C={};
+
+function alignBar(barId,textEl,padX,padY){
+  const bar=$(barId), wrap=bar.parentElement, wr=wrap.getBoundingClientRect();
+  const cs=textEl.querySelectorAll('.c'); const a=cs[0].getBoundingClientRect(), b=cs[cs.length-1].getBoundingClientRect();
+  const st=getComputedStyle(textEl), fs=parseFloat(st.fontSize);
+  const cv=document.createElement('canvas').getContext('2d'); cv.font=`900 ${fs}px Mont`;
+  const m=cv.measureText(textEl.textContent);
+  const tr=textEl.getBoundingClientRect(); const lineTop=tr.top; // line-height 1
+  const base=lineTop+(fs+m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2;
+  const inkTop=base-m.actualBoundingBoxAscent, inkBot=base+m.actualBoundingBoxDescent;
+  bar.style.left=(a.left-wr.left-padX)+'px'; bar.style.width=(b.right-a.left+2*padX)+'px';
+  bar.style.top=(inkTop-wr.top-padY)+'px'; bar.style.height=(inkBot-inkTop+2*padY)+'px';
+}
+window.setup=function(){
+  document.querySelectorAll('.scene').forEach(e=>e.style.display='block');
+  $('s1label').firstChild.textContent=TXT.hook_label;
+  C.l1=split($('s1l1'),TXT.hook_1); C.l2=split($('s1l2'),TXT.hook_2); C.l3=split($('s1l3'),TXT.hook_3);
+  fit($('s1l1'),980); fit($('s1l2'),980); fit($('s1l3'),880);
+  const r3=$('s1l3').firstChild; // measure bar from text width
+  const w3=[...$('s1l3').querySelectorAll('.w')].reduce((a,e)=>a+e.offsetWidth,0)+60*($('s1l3').querySelectorAll('.w').length-1);
+  C.bar3w=Math.min(1040,w3+90); $('s1bar').style.width=C.bar3w+'px'; $('s1bar').style.left=(540-C.bar3w/2)+'px';
+  $('s2logo').textContent=TXT.placeholder_logo; $('s5logo').textContent=TXT.placeholder_logo;
+  $('s2kick').textContent=TXT.intro_kicker;
+  C.p1=split($('s2p1'),TXT.product_1); C.p2=split($('s2p2'),TXT.product_2);
+  fit($('s2p1'),1000); fit($('s2p2'),900);
+  const w2=$('s2p2').querySelector('.w').offsetWidth; C.bar2w=Math.min(1040,w2+100); $('s2bar').style.width=C.bar2w+'px'; $('s2bar').style.left=(540-C.bar2w/2)+'px';
+  $('s2sub').firstChild.textContent=TXT.product_sub;
+  C.f=[1,2,3,4].map(i=>{const el=$('f'+i);el.textContent=TXT['feature_'+i];el.style.width='940px';el.style.left='70px';return el});
+  $('s3notetx').textContent=TXT.feature_note;
+  $('s4ln').textContent=TXT.price_label_normal; $('s4old').textContent=TXT.price_normal;
+  const wo=$('s4old').scrollWidth; $('s4strike').style.left=(540-Math.max(wo,300)/2-30)+'px'; $('s4strike').setAttribute('width',Math.max(wo,300)+60);
+  $('s4pill').firstChild.textContent=TXT.price_label_promo;
+  C.promoNum=parseInt(TXT.price_promo)||0; C.normNum=parseInt(TXT.price_normal)||0; C.promoSuffix=TXT.price_promo.replace(/^[0-9.]+/,'');
+  $('s4new').textContent=TXT.price_promo; fit($('s4new'),1000);
+  let bs='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2;bs+=`<line id="bl${i}" x1="${540+Math.cos(a)*250}" y1="${180+Math.sin(a)*170}" x2="${540+Math.cos(a)*300}" y2="${180+Math.sin(a)*210}" stroke="${i%2?'#FF69B4':'#FFB3DE'}" stroke-width="12" stroke-linecap="round"/>`}
+  $('s4burst').innerHTML=bs;
+  let ds='';for(let i=0;i<6;i++)ds+=`<div id="dt${i}" class="abs" style="width:${i%2?26:40}px;height:${i%2?26:40}px;border-radius:50%;background:${['#FF69B4','#FFB3DE','#FFB6C1'][i%3]}"></div>`;
+  $('dots').innerHTML=ds;
+  C.c1=split($('s5c1'),TXT.cta_1); C.c2=split($('s5c2'),TXT.cta_2); fit($('s5c1'),1000); fit($('s5c2'),880);
+  const w5=[...$('s5c2').querySelectorAll('.w')].reduce((a,e)=>a+e.offsetWidth,0)+26*($('s5c2').querySelectorAll('.w').length-1);
+  C.bar5w=Math.min(1040,w5+80); $('s5bar').style.width=C.bar5w+'px'; $('s5bar').style.left=(540-C.bar5w/2)+'px';
+  $('s5linktx').textContent=TXT.placeholder_link; $('s5bio').textContent=TXT.cta_link_note;
+  $('ghost').textContent=('CONTENT PLANNER  ').repeat(4);
+  alignBar('s1bar',$('s1l3'),46,30); alignBar('s2bar',$('s2p2'),56,34); alignBar('s5bar',$('s5c2'),42,26);
+  document.querySelectorAll('.scene').forEach(e=>e.style.display='none');
+  return 28;
+};
+
+// camera keyframes: fx, fy, s
+const CAM={
+ s:[[0,1.07],[4.0,1.0,'sineInOut'],[4.55,2.8,'expoIn'],[4.551,1.1],[6.6,1.0,'power4Out'],[8.5,1.0],[9.5,1.0],[10.4,1.07],[12.1,1.07],[12.6,1.09],[14.3,1.09],[14.8,1.07],[16.5,1.07],[17.0,1.06],[18.1,1.0],[18.6,1.14],[19.8,1.0,'power4Out'],[21.0,1.0],[21.12,1.05,'expoOut'],[21.6,1.0],[22.7,1.0],[28,1.05,'sineInOut']],
+ fx:[[0,540],[4.0,540],[4.55,540,'expoIn'],[4.551,540],[9.5,540],[10.4,540],[12.1,540],[12.6,620],[14.3,620],[14.8,560],[16.5,560],[17.0,470],[18.1,540],[28,540]],
+ fy:[[0,960],[4.0,980],[4.55,1080,'expoIn'],[4.551,960],[9.5,960],[10.4,1000],[12.1,1000],[12.6,930],[14.3,930],[14.8,930],[16.5,930],[17.0,930],[18.1,960],[28,960]]
+};
+const BG=[[0,'#FFF5FA'],[4.55,'#FFCCE5'],[8.7,'#FFCCE5'],[9.5,'#FFE6F2'],[18.45,'#FFE6F2'],[18.5,'#FFF5FA'],[22.62,'#FFF5FA'],[22.63,'#FFB3DE']];
+function bgAt(t){let c=BG[0][1];for(let i=1;i<BG.length;i++){if(t>=BG[i][0])c=BG[i][1];else{const [t0,c0]=BG[i-1];const [t1,c1]=BG[i];if(t1-t0>0.2)c=mix(c0,c1,E.sineInOut((t-t0)/(t1-t0)));break}}return c}
+
+window.render=function(t){
+  // ---------- background ----------
+  $('bgbase').style.background=bgAt(t); $('stage').style.background=bgAt(t);
+  $('b1').style.transform=`translate(${-180+Math.sin(t*.35)*120}px,${120+Math.cos(t*.27)*140}px)`;
+  $('b2').style.transform=`translate(${520+Math.cos(t*.3)*110}px,${1150+Math.sin(t*.22)*160}px)`;
+  $('b3').style.transform=`translate(${300+Math.sin(t*.25+1)*160}px,${600+Math.cos(t*.31)*200}px)`;
+  $('ghost').style.transform=`rotate(-8deg) translateX(${-((t*55)%1400)}px)`;
+  $('turb').setAttribute('seed',Math.floor(t*12)%50+1);
+
+  // ---------- camera ----------
+  const s=track(CAM.s,t)*(1+Math.sin(t*1.3)*.005), fx=track(CAM.fx,t), fy=track(CAM.fy,t);
+  $('world').style.transform=`translate(${540-fx*s}px,${960-fy*s}px) scale(${s})`;
+
+  // ---------- S1 : hook (kinetic slam) 0 - 4.55 ----------
+  show('s1',t<4.56);
+  if(t<4.56){
+    // label: Basic Zoom In
+    const kl=P(t,.15,1.07,'circOut'); $('s1label').style.transform=`scale(${lerp(.33,1,kl)})`; $('s1label').style.opacity=P(t,.32,.9,'lin');
+    // line 1: Left Basic (x -440 -> 0) chars stagger + motion blur
+    C.l1.forEach((c,i)=>{const st=.55+i*.025;const k=P(t,st,.8,'power4Out');c.style.transform=`translateX(${lerp(-440,0,k)}px)`;c.style.opacity=P(t,st+.1,.35,'lin')});
+    setBlur(1,Math.min(40,vel(t,.6,.8,'power4Out')*30),0); $('s1l1').style.filter='url(#mb1)';
+    // line 2: Right Basic
+    C.l2.forEach((c,i)=>{const st=1.0+(C.l2.length-i)*.025;const k=P(t,st,.8,'power4Out');c.style.transform=`translateX(${lerp(440,0,k)}px)`;c.style.opacity=P(t,st+.1,.35,'lin')});
+    setBlur(2,Math.min(40,vel(t,1.05,.8,'power4Out')*30),0); $('s1l2').style.filter='url(#mb2)';
+    // bar wipe + line 3 slam
+    $('s1bar').style.transform=`scaleX(${P(t,1.45,.55,'expoOut')})`;
+    C.l3.forEach((c,i)=>{const st=1.62+i*.03;const k=P(t,st,.5,'backOut');c.style.transform=`scale(${lerp(1.42,1,P(t,st,.45,'expoOut'))}) translateY(${lerp(40,0,k)}px)`;c.style.opacity=P(t,st,.2,'lin')});
+    setBlur(3,0,Math.max(0,(1-P(t,1.62,.5,'expoOut'))*14)); $('s1l3').style.filter='url(#mb3)';
+    // float hold
+    const fl=Math.sin(t*2.2)*4; $('s1l1').style.marginTop=fl+'px'; $('s1l2').style.marginTop=-fl+'px';
+  }
+
+  // flood for push-through S1->S2
+  const fk=P(t,4.05,.5,'cubicInOut'); const fo=1-P(t,4.6,.01,'lin');
+  if(t>4.05&&t<4.62){$('flood').style.display='block';const r=fk*1300;$('flood').style.cssText+=`;display:block;left:${540-r}px;top:${1080-r}px;width:${2*r}px;height:${2*r}px;background:#FFCCE5;opacity:${fo}`}else $('flood').style.display='none';
+
+  // ---------- hero shape (S2 circle -> S3 laptop bezel) ----------
+  const heroOn=t>4.6&&t<18.6;
+  $('hero').style.display=heroOn?'block':'none'; $('echo').style.display=(t>4.8&&t<9.6)?'block':'none';
+  if(heroOn){
+    const gin=P(t,4.6,1.0,'expoOut');           // circle grows
+    const mk=P(t,8.6,.85,'expoInOut');           // morph to bezel (size)
+    const ck=P(t,8.6,.9,'sineInOut');            // color
+    const d=lerp(0,600,gin);
+    const W=lerp(d,996,mk), H=lerp(d,664,mk), R=lerp(d/2,34,mk);
+    const cy=lerp(1000,1000,mk), cx=540;
+    const rot=lerp(Math.sin(t*.6)*6,0,mk);
+    $('hero').style.cssText=`position:absolute;display:block;left:${cx-W/2}px;top:${cy-H/2}px;width:${W}px;height:${H}px;border-radius:${R}px;background:${mix('#FF69B4','#3A2430',ck)};opacity:${lerp(.55,1,mk)};transform:rotate(${rot}deg)`;
+    const ed=d*1.12+Math.sin(t*2)*10;
+    $('echo').style.cssText+=`;left:${540-ed/2}px;top:${1000-ed/2}px;width:${ed}px;height:${ed}px;border-radius:${lerp(ed/2,40,mk)}px;opacity:${.45*(1-P(t,8.6,.5,'lin'))};transform:rotate(${-8+Math.sin(t*.8)*5}deg)`;
+  }
+
+  // ---------- S2 : product lockup 4.55 - 9.0 ----------
+  show('s2',t>4.55&&t<9.0);
+  if(t>4.55&&t<9.0){
+    const out=P(t,8.45,.45,'power2In'); // Out: Zoom out (1 -> .72) + fade
+    const os=lerp(1,.72,out), oo=1-P(t,8.45,.3,'lin');
+    // logo placeholder: Basic Zoom Out (1.88 -> 1)
+    const lk=P(t,4.75,1.07,'circOut'); $('s2logo').style.transform=`scale(${lerp(1.88,1,lk)*os})`; $('s2logo').style.opacity=P(t,4.92,.9,'lin')*oo;
+    // kicker: tracking-in
+    const kk=P(t,4.95,.9,'expoOut'); $('s2kick').style.letterSpacing=lerp(.55,.04,kk)+'em'; $('s2kick').style.opacity=P(t,4.95,.5,'lin')*oo; $('s2kick').style.transform=`scale(${os})`;
+    // Content: line reveal per char (Up/Down Long feel)
+    C.p1.forEach((c,i)=>{const st=5.15+i*.03;c.style.transform=`translateY(${lerp(110,0,P(t,st,.8,'power4Out'))}%)`});
+    $('s2p1').style.transform=`scale(${os})`; $('s2p1').style.opacity=oo;
+    // Planner: bar wipe then chars rise with overshoot (Peppy Lineup)
+    $('s2bar').style.transform=`scaleX(${P(t,5.55,.6,'expoOut')})`;
+    C.p2.forEach((c,i)=>{const st=5.75+i*.035;c.style.transform=`translateY(${lerp(70,0,P(t,st,.6,'backOut'))}px)`;c.style.opacity=P(t,st,.25,'lin')});
+    $('s2p2wrap').style.transform=`scale(${os})`; $('s2p2wrap').style.opacity=oo;
+    // sub pill: Up Bounce (damped spring)
+    const sb=t-6.25; let y=-158; if(sb>0){y=sb<.5?lerp(158,-94,E.cubicOut(sb/.5)):sb<.8?lerp(-94,30,E.sineInOut((sb-.5)/.3)):sb<1.07?lerp(30,0,E.sineInOut((sb-.8)/.27)):0} else y=158;
+    $('s2sub').style.transform=`translateY(${y}px) scale(${os})`; $('s2sub').style.opacity=P(t,6.5,.25,'lin')*oo;
+  }
+
+  // ---------- S3 : UI showcase 9.0 - 18.6 ----------
+  show('s3',t>9.0&&t<18.75);
+  if(t>9.0&&t<18.75){
+    // screen reveal inside the bezel
+    const sr=P(t,9.25,.6,'expoOut'); $('screen').style.clipPath=`inset(${lerp(50,0,sr)}% ${lerp(50,0,sr)}% round 14px)`;
+    $('base').style.transform=`scaleX(${P(t,9.3,.6,'expoOut')})`;
+    // screenshots: slide push between features
+    const sw=[12.1,14.3,16.5];
+    for(let i=1;i<=4;i++){let x=0;const inT=sw[i-2],outT=sw[i-1];
+      if(i>1){x=lerp(960,0,P(t,inT,.55,'expoInOut'))}
+      if(i<4){x+=lerp(0,-960,P(t,outT,.55,'expoInOut'))}
+      $('sc'+i).style.transform=`translateX(${x}px)`; $('sc'+i).style.display=(Math.abs(x)<959)?'block':'none';}
+    let sv=0; sw.forEach(s0=>sv=Math.max(sv,vel(t,s0,.55,'expoInOut'))); setBlur(5,Math.min(30,sv*18),0); $('screen').querySelectorAll('img').forEach(im=>im.style.filter=sv>.05?'url(#mb5)':'none');
+    // cursor clicks "Edit" during feature 2
+    const cx=lerp(640,925,P(t,12.9,.8,'cubicInOut')), cy=lerp(560,182,P(t,12.9,.8,'cubicInOut'));
+    const press=t>13.75&&t<13.95?.85:1;
+    $('cursor').style.display=(t>12.7&&t<14.3)?'block':'none'; $('cursor').style.transform=`translate(${cx}px,${cy}px) scale(${press})`; $('cursor').style.opacity=P(t,12.7,.2,'lin')*(1-P(t,14.1,.2,'lin'));
+    const rk=P(t,13.8,.6,'expoOut'); $('ripple').style.display=(t>13.8&&t<14.4)?'block':'none'; $('ripple').style.transform=`translate(${925-40}px,${182-40}px) scale(${lerp(.3,1.4,rk)})`; $('ripple').style.opacity=1-rk;
+    // feature headlines: different In/Out each
+    const FT=[[9.7,12.0],[12.25,14.2],[14.45,16.4],[16.65,18.2]];
+    FT.forEach(([a,b],i)=>{const el=C.f[i];let tr='',op=0,blur=0;
+      if(t<a-.01||t>b+.6){el.style.display='none';return} el.style.display='block';
+      if(i===0){const k=P(t,a,1.07,'circOut');tr=`translateY(${lerp(475,0,k)}px)`;op=P(t,a+.17,.9,'lin');blur=vel(t,a,1.07,'circOut')*22;}
+      if(i===1){const u=t-a;let x;x=u<.67?lerp(-215,74,E.cubicOut(clamp(u/.67))):lerp(74,0,E.sineInOut(clamp((u-.67)/.4)));tr=`translateX(${x}px)`;op=P(t,a+.37,.7,'lin');blur=vel(t,a,.67,'cubicOut')*20;}
+      if(i===2){const u=t-a;const r=u<.63?lerp(19,-19,E.cubicOut(clamp(u/.63))):lerp(-19,0,E.sineInOut(clamp((u-.63)/.44)));const y=u<.63?lerp(-203,112,E.cubicOut(clamp(u/.63))):lerp(112,0,E.sineInOut(clamp((u-.63)/.44)));tr=`translateY(${-y*.5}px) rotate(${r*.5}deg) scale(${lerp(.65,1,P(t,a+.63,.44,'sineInOut'))})`;op=P(t,a+.37,.26,'lin');}
+      if(i===3){const u=t-a;const y=u<.87?lerp(154,-108,E.cubicOut(clamp(u/.87))):lerp(-108,0,E.sineInOut(clamp((u-.87)/.36)));const r=u<.87?lerp(0,9.5,E.cubicOut(clamp(u/.87))):lerp(9.5,0,E.sineInOut(clamp((u-.87)/.36)));tr=`translateY(${y*.6}px) rotate(${r*.6}deg)`;op=P(t,a+.73,.14,'lin');}
+      // outs
+      const o=t-b; if(o>0){
+        if(i===0){tr+=` translateY(${-180*E.circOut(clamp(o/.53))}px)`;op*=1-clamp(o/.33);}
+        if(i===1){tr+=` translateX(${242*E.circOut(clamp(o/.53))}px)`;op*=1-clamp(o/.37);}
+        if(i===2){tr+=` scale(${lerp(1,1.54,E.circOut(clamp(o/.53)))})`;op*=1-clamp(o/.3);}
+        if(i===3){tr+=` translateY(${180*E.circOut(clamp(o/.53))}px)`;op*=o<.2?1:1-clamp((o-.2)/.17);}
+      }
+      el.style.transform=tr; el.style.opacity=op; setBlur(i<2?1:2,0,0);
+    });
+    // check badge re-pops for each feature
+    let ci=-1; FT.forEach(([a],i)=>{if(t>=a)ci=i}); const a0=FT[Math.max(ci,0)][0];
+    const bk=P(t,a0,.5,'backOut'); $('s3check').style.transform=`scale(${ci<0?0:lerp(.2,1,bk)})`; $('s3check').style.opacity=ci<0?0:1-P(t,18.2,.3,'lin');
+    $('s3tick').style.strokeDasharray='1 1'; $('s3tick').style.strokeDashoffset=1-P(t,a0+.15,.4,'cubicOut');
+    // note pill: Tap Zoom in
+    const nt=t-10.3; let ns=1.41; if(nt>0){ns=nt<.5?lerp(1.41,.43,E.cubicOut(nt/.5)):lerp(.43,1,E.backOut(clamp((nt-.5)/.3)))}
+    $('s3note').style.transform=`scale(${ns}) translateY(${Math.sin(t*2)*3}px)`; $('s3note').style.opacity=P(t,10.65,.17,'lin');
+    // whip pan out (S3 -> S4)
+    const wp=P(t,18.25,.45,'expoIn'); $('s3').style.transform=`translateX(${-1300*wp}px)`; setBlur(6,Math.min(55,vel(t,18.25,.45,'expoIn')*25),0); $('s3').style.filter=wp>0?'url(#mb6)':'none';
+    $('hero').style.transform=`translateX(${-1300*wp}px)`;
+  }
+
+  // ---------- S4 : price 18.5 - 22.8 ----------
+  show('s4',t>18.45&&t<22.8);
+  if(t>18.45&&t<22.8){
+    const wi=P(t,18.45,.55,'expoOut'); $('s4').style.transform=`translateX(${1300*(1-wi)}px)`; setBlur(4,Math.min(55,vel(t,18.45,.55,'expoOut')*25),0); $('s4').style.filter=wi<.99?'url(#mb4)':'none';
+    // normal label + price: Basic Down
+    const k1=P(t,18.85,.6,'circOut'); $('s4ln').style.transform=`translateY(${lerp(-121,0,k1)}px)`; $('s4ln').style.opacity=P(t,18.88,.5,'lin');
+    const k2=P(t,19.0,.6,'circOut'); $('s4old').style.transform=`translateY(${lerp(-121,0,k2)}px)`; $('s4old').style.opacity=P(t,19.03,.5,'lin');
+    // strike
+    $('s4strike').firstChild.style.strokeDasharray='1 1'; $('s4strike').firstChild.style.strokeDashoffset=1-P(t,19.6,.45,'cubicOut');
+    const dim=P(t,20.0,.5,'cubicInOut'); $('s4oldwrap').style.transform=`scale(${lerp(1,.85,dim)})`; $('s4oldwrap').style.opacity=lerp(1,.55,dim);
+    $('s4ln').style.opacity=parseFloat($('s4ln').style.opacity)*lerp(1,.6,dim);
+    // promo pill: Left Bounce it up
+    const u=t-19.95; let px=-266,pr=-8.4; if(u>0){px=u<.73?lerp(-266,98,E.cubicOut(u/.73)):lerp(98,0,E.sineInOut(clamp((u-.73)/.34)));pr=u<.73?lerp(-8.4,14.5*.5,E.cubicOut(u/.73)):lerp(7.25,0,E.sineInOut(clamp((u-.73)/.34)))}
+    $('s4pill').style.transform=`translateX(${px}px) rotate(${pr}deg)`; $('s4pill').style.opacity=P(t,20.45,.23,'lin');
+    // big price: counter + Rotate Zoom in punch
+    const ck=P(t,20.3,.85,'expoOut'); const n=Math.round(lerp(C.normNum,C.promoNum,ck));
+    $('s4new').textContent=(ck>=1||!C.normNum)?TXT.price_promo:(n+C.promoSuffix);
+    const rz=t-20.3; let sc=.55,rr=0; if(rz>0){sc=rz<.73?lerp(.55,1.2,E.cubicOut(rz/.73)):lerp(1.2,1,E.sineInOut(clamp((rz-.73)/.34)));rr=rz<.73?lerp(0,7,E.cubicOut(rz/.73)):lerp(7,0,E.sineInOut(clamp((rz-.73)/.34)))}
+    $('s4new').style.transform=`scale(${sc*(1+Math.sin(t*2.4)*.01)}) rotate(${rr}deg)`; $('s4new').style.opacity=P(t,20.3,.25,'lin');
+    // burst
+    const bb=P(t,21.05,.6,'expoOut'); for(let i=0;i<14;i++){const l=$('bl'+i);l.style.opacity=bb>0&&bb<1?1-bb:0;l.style.transform=`scale(${lerp(.8,1.25,bb)})`;l.style.transformOrigin='540px 180px';}
+    // orbiting dots around the price
+    for(let i=0;i<6;i++){const a=t*1.1+i*Math.PI/3;const rad=lerp(0,1,P(t,20.6,.8,'expoOut'));const x=540+Math.cos(a)*470*rad,y=1245+Math.sin(a)*185*rad;const d=$('dt'+i);d.style.transform=`translate(${x-20}px,${y-20}px)`;d.style.opacity=P(t,20.6,.4,'lin')*(1-P(t,22.5,.25,'lin'));}
+  }
+
+  // iris S4 -> S5
+  const ik=P(t,22.3,.5,'cubicInOut');
+  if(t>22.3&&t<22.64){const r=ik*1500;$('flood').style.cssText+=`;display:block;left:${540-r}px;top:${1210-r}px;width:${2*r}px;height:${2*r}px;background:#FFB3DE;opacity:1`}
+
+  // ---------- S5 : CTA 22.6 - 28 ----------
+  show('s5',t>22.6);
+  if(t>22.6){
+    const lk=P(t,22.75,1.07,'circOut'); $('s5logo').style.transform=`scale(${lerp(.33,1,lk)}) translateY(${Math.sin(t*1.8)*4}px)`; $('s5logo').style.opacity=P(t,22.92,.9,'lin');
+    C.c1.forEach((c,i)=>{const st=23.0+i*.03;c.style.transform=`translateY(${lerp(90,0,P(t,st,.7,'backOut'))}px)`;c.style.opacity=P(t,st,.3,'lin')});
+    $('s5bar').style.transform=`scaleX(${P(t,23.45,.55,'expoOut')})`;
+    C.c2.forEach((c,i)=>{const st=23.6+i*.025;const k=P(t,st,.8,'power4Out');c.style.transform=`translateX(${lerp(-300,0,k)}px)`;c.style.opacity=P(t,st+.05,.3,'lin')});
+    setBlur(3,Math.min(35,vel(t,23.6,.8,'power4Out')*25),0); $('s5c2').style.filter='url(#mb3)';
+    // link box: Tap Zoom in, then gentle pulse ring
+    const lt=t-24.0; let ls=1.41; if(lt>0){ls=lt<.5?lerp(1.41,.43,E.cubicOut(lt/.5)):lerp(.43,1,E.backOut(clamp((lt-.5)/.3)))}
+    $('s5link').style.transform=`scale(${ls})`; $('s5link').style.opacity=P(t,24.35,.17,'lin');
+    const pr=((t-25.0)%1.4)/1.4; $('s5ring').style.opacity=t>25?(1-pr)*.9:0; $('s5ring').style.transform=`scale(${lerp(1,1.12,pr)})`;
+    // arrow draw-on
+    ['s5arrowp','s5arrowh'].forEach((id,i)=>{const p=$(id);p.style.strokeDasharray='1 1';p.style.strokeDashoffset=1-P(t,24.55+i*.35,.5,'cubicOut')});
+    $('s5bio').style.transform=`translateY(${lerp(40,0,P(t,24.9,.7,'expoOut'))}px)`; $('s5bio').style.opacity=P(t,24.9,.5,'lin');
+    // handle: typewriter
+    const hs=P(t,25.3,.35,'backOut'); $('s5handle').style.transform=`scale(${lerp(.6,1,hs)})`; $('s5handle').style.opacity=P(t,25.3,.2,'lin');
+    const nch=Math.floor(clamp((t-25.5)/.9)*TXT.handle.length); $('s5ht').textContent=TXT.handle.slice(0,nch);
+    $('caret').style.opacity=(t<26.5||Math.floor(t*2.5)%2===0)?1:0;
+  }
+};
+</script>
+</body></html>

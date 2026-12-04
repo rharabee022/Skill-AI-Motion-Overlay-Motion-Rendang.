@@ -1,0 +1,21 @@
+Sound effects (CC0, via Openverse/Freesound)
+
+pop2: "Pop 2" by greenvwbeetle — CC0 1.0 — https://freesound.org/people/greenvwbeetle/sounds/244654
+pop5: "Pop 5" by greenvwbeetle — CC0 1.0 — https://freesound.org/people/greenvwbeetle/sounds/244657
+pop7: "Pop 7" by greenvwbeetle — CC0 1.0 — https://freesound.org/people/greenvwbeetle/sounds/328118
+popS: "Pop Sound" by ConarB13 — CC0 1.0 — https://freesound.org/people/ConarB13/sounds/401542
+wh_air: "Swosh swoosh whoosh air sound, free, high quality" by qubodup — CC0 1.0 — https://freesound.org/people/qubodup/sounds/60026
+wh_swipe: "Swipe Whoosh" by qubodup — CC0 1.0 — https://freesound.org/people/qubodup/sounds/60007
+wh_swing: "13th Whoosh Swing Sound" by qubodup — CC0 1.0 — https://freesound.org/people/qubodup/sounds/60000
+wh_big: "Whoosh #1" by Kinoton — CC0 1.0 — https://freesound.org/people/Kinoton/sounds/427823
+wh_back: "Backwards Whoosh" by SlavicMagic — CC0 1.0 — https://freesound.org/people/SlavicMagic/sounds/446010
+wh_windy: "Swoosh 15 Windy" by qubodup — CC0 1.0 — https://freesound.org/people/qubodup/sounds/60002
+thud_bass: "thud bassy bump2.aiff" by kyles — CC0 1.0 — https://freesound.org/people/kyles/sounds/51816
+thud_light: "Light Thud 1" by sgrowe — CC0 1.0 — https://freesound.org/people/sgrowe/sounds/342533
+thud_med: "Medium Thud 1" by sgrowe — CC0 1.0 — https://freesound.org/people/sgrowe/sounds/342535
+ding: "Ding 1" by greenvwbeetle — CC0 1.0 — https://freesound.org/people/greenvwbeetle/sounds/241288
+pling: "pling sound effect ui interface ding ting sound.wav" by Leonardmedia.nl — CC0 1.0 — https://freesound.org/people/Leonardmedia.nl/sounds/627794
+click: "Mouse Click" by Sillyslimeball — CC0 1.0 — https://freesound.org/people/Sillyslimeball/sounds/333575
+tick: "Metal tick 1" by kubawolanin — CC0 1.0 — https://freesound.org/people/kubawolanin/sounds/185611
+typing: "Keyboard Typing Tapping.wav" by Psykophobia — CC0 1.0 — https://freesound.org/people/Psykophobia/sounds/250390
+marker: "Underlining Stroke on Paper" by zembacraftworks — CC0 1.0 — https://freesound.org/people/zembacraftworks/sounds/428338
