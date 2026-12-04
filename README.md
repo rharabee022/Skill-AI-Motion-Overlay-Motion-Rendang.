@@ -5,6 +5,7 @@ Skill motion design punya Rhara. Dipakai buat:
 - **Animasi desain**: halaman Canva, foto produk, teks, dan brand jadi video MP4 (kinetic type, product showcase, transisi brand).
 - **Overlay konten**: teks, stiker, dan emoji yang bergerak di atas video talking-head (TikTok/IG), dalam versi green screen, preview, dan transparan.
 - **Sound effect**: pop, swoosh, ding, dan detak timer yang disintesis sendiri (bebas hak cipta).
+- **"Dengerin" audio**: baca BPM, titik beat, bagian drop, kata per kata dari VO, jeda, dan kata yang diucapkan lebih tinggi/keras, biar animasi pas sama lagu dan suara.
 
 Semua video dirender dari halaman HTML. Tiap frame difoto pakai Chrome, lalu disatukan jadi video oleh ffmpeg.
 
@@ -20,7 +21,8 @@ motionrendang/
 ├── engine/
 │   ├── render.py            # render HTML → MP4 / green screen / preview / MOV transparan / still
 │   ├── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
-│   └── openverse_sfx.py     # cari & download SFX rekaman asli (CC0) dari Openverse + file kredit
+│   ├── openverse_sfx.py     # cari & download SFX rekaman asli (CC0) dari Openverse + file kredit
+│   └── audio_scan.py        # analisis lagu/VO: BPM, beat, drop, transkrip per kata, intonasi → JSON + grafik
 ├── vendor/
 │   └── gsap.min.js          # GSAP 3.12.5, dipakai mode sinematik (offline, tanpa CDN)
 ├── fonts/                   # Archivo Black, Anton, DM Sans, Crimson Text, Lora Italic, Montserrat (lisensi OFL)
@@ -45,13 +47,13 @@ motionrendang/
 
 ## Penting: skill ini butuh internet (buat Claude)
 
-Kalau dipakai di Claude (claude.ai / app), Claude perlu akses internet dari "komputer kerjanya" untuk ambil repo ini (GSAP, engine, font) dan download SFX rekaman asli. Kalau diblokir, hasilnya tetap jadi tapi pakai cadangan (mesin render bikinan sendiri + SFX sintetis yang kurang natural).
+Kalau dipakai di Claude (claude.ai / app), Claude perlu akses internet dari "komputer kerjanya" untuk ambil repo ini (GSAP, engine, font), download SFX rekaman asli, dan download model speech-to-text (buat baca kata per kata dari VO). Kalau diblokir, hasilnya tetap jadi tapi pakai cadangan (mesin render bikinan sendiri + SFX sintetis yang kurang natural).
 
 Cara nyalain (akun pribadi Pro/Max):
 1. Buka **Settings → Capabilities**.
 2. Nyalakan **Use the internet while making files**.
 3. Di **Allowed websites** klik **Manage** → **Which sites to allow**:
-   - paling aman: **None**, lalu **Add a website**: `github.com`, `api.openverse.org`, `cdn.freesound.org`
+   - paling aman: **None**, lalu **Add a website**: `github.com`, `api.openverse.org`, `cdn.freesound.org`, `huggingface.co`, `*.hf.co`
    - paling gampang: **Any website**
 4. Mulai **chat baru** (pengaturan biasanya kebaca di chat baru).
 
@@ -148,6 +150,15 @@ ffmpeg -i out/igs.mp4 -i out/igs_SFX.wav -c:v copy -c:a aac -shortest out/igs_SF
 ```
 
 Highlight di belakang teks diukur dari bentuk huruf asli (`alignBar()`), jadi selalu presisi walau teksnya diganti.
+
+### 3d. "Dengerin" lagu atau VO dulu (audio scan)
+
+```bash
+python engine/audio_scan.py lagu.mp3 scan/lagu                                   # BPM, beat, drop
+python engine/audio_scan.py vo.m4a scan/vo --words --prompt "Nama Brand, denim"  # + kata per kata & intonasi
+```
+
+Hasilnya `scan/*.json` (dipakai buat timing animasi dan SFX) dan `scan/*.png` (waveform + garis beat merah + drop biru, di bawahnya garis nada dengan kata-katanya; kata tebal = diucapkan lebih tinggi/keras). Video (.mp4/.mov) juga bisa langsung, suaranya diambil otomatis. `--prompt` diisi nama brand/produk biar nggak salah dengar (tanpa itu "ke Nama Brand" kebaca "kepiksi jang"). Pertama kali jalan, model speech-to-text (`small`, sekitar 460 MB) diunduh dari Hugging Face; pakai `--model medium` kalau suaranya susah. Lirik di lagu yang musiknya ramai hasilnya kurang akurat, lebih baik paste liriknya.
 
 ### 4. Render animasi halaman (non-overlay)
 

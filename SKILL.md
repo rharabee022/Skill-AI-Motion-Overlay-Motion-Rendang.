@@ -11,19 +11,19 @@ Reply to Rhara in Indonesian (casual).
 
 ## Workflow
 
-**Before anything: get the tools and check the network.** This skill depends on files in Rhara's repo (`vendor/gsap.min.js` for cinematic mode, `engine/render.py`, `engine/sfx.py`, `engine/openverse_sfx.py`, `fonts/`). In a fresh session:
+**Before anything: get the tools and check the network.** This skill depends on files in Rhara's repo (`vendor/gsap.min.js` for cinematic mode, `engine/render.py`, `engine/sfx.py`, `engine/openverse_sfx.py`, `engine/audio_scan.py`, `fonts/`, `examples/`). In a fresh session:
 1. Test the network once: `curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "https://api.openverse.org/v1/audio/?q=pop&license=cc0&page_size=1"` (200 = OK) and `git ls-remote https://github.com/rharabee022/Skill-AI-Motion-Overlay-Motion-Rendang. HEAD`.
-2. If both work, clone the repo (`git clone --depth 1 …`) and use its engine, GSAP and fonts. Don't rebuild them by hand.
-3. If the network is blocked (proxy 403, "connection refused", 0), say so in one line BEFORE building and tell the user how to turn it on: **claude.ai → Settings → Capabilities → "Use the internet while making files" ON → Allowed websites → Manage → "Which sites to allow"**: either *Any website*, or *None* + add `github.com`, `api.openverse.org`, `cdn.freesound.org`. Team/Enterprise: the admin sets it in Organization settings → Capabilities. The change usually applies to a NEW chat. Meanwhile offer: (a) user uploads `gsap.min.js` / SFX files, or (b) continue with the in-house `render(t)` engine using the same Bang Motion rules and synthesized SFX, flagged as a fallback.
+2. If both work, attach and clone the repo (add_repo, then `git clone --depth 1 …`) and use its engine, GSAP and fonts. Don't rebuild them by hand.
+3. If the network is blocked (proxy 403, "connection refused", 0), say so in one line BEFORE building and tell the user how to turn it on: **claude.ai → Settings → Capabilities → "Use the internet while making files" ON → Allowed websites → Manage → "Which sites to allow"**: either *Any website*, or *None* + add `github.com`, `api.openverse.org`, `cdn.freesound.org`, `huggingface.co`, `*.hf.co` (speech-to-text model, section 14). Team/Enterprise: the admin sets it in Organization settings → Capabilities. The change usually applies to a NEW chat. Meanwhile offer: (a) user uploads `gsap.min.js` / SFX files, or (b) continue with the in-house `render(t)` engine using the same Bang Motion rules and synthesized SFX, flagged as a fallback.
    Re-test the network when the user says they changed the setting — it can start working in the same chat.
 
 0. **Style intake (always ask first).** Before storyboarding or building, ask Rhara with an editable form widget (skip any question she already answered in the chat):
-   - **Gaya visual** (pick 1–2): Stiker/kartu ceria · Editorial minimal / font lockup (big serif/script + small sans tucked under, white, no box) · Kinetic typography slam · Caption karaoke per kata · UI/app mockup (notif, chat, poll, checklist, typing, tap) · Infografis/angka (counter, progress, split-flap, VS card, timeline) · Shape-morph/abstrak pastel · Neon/dark glow · Product showcase · Scrapbook/kolase (kertas, selotip, doodle draw-on) · Bold brand band/wipe · Lower third ala berita/dokumenter · Retro/Y2K (grain, glitch ringan).
+   - **Gaya visual** (multi-select — Rhara can tick as many as she wants and mix them across scenes; always show the full list, never only 2–3 options): Stiker/kartu ceria · Editorial minimal / font lockup (big serif/script + small sans tucked under, white, no box) · Kinetic typography slam · Caption karaoke per kata · UI/app mockup (notif, chat, poll, checklist, typing, tap) · Infografis/angka (counter, progress, split-flap, VS card, timeline) · Shape-morph/abstrak pastel · Neon/dark glow · Product showcase · Scrapbook/kolase (kertas, selotip, doodle draw-on) · Bold brand band/wipe · Lower third ala berita/dokumenter · Retro/Y2K (grain, glitch ringan).
    - **Energi gerak**: kalem · sedang · heboh.
    - **Font pairing**: Poppins full · Montserrat Black + Poppins · Archivo Black + DM Sans + serif italic aksen · serif italic besar + sans kecil (lockup) · font upload dari Rhara (TTF/OTF).
    - **Palet**: brand brand (denim, krem, butter, coral, pink) · dark mode · pastel · custom (minta kode warna).
    - **Preset In/Out CapCut**: aku pilihkan (beda tiap scene) · Rhara pilih per scene.
-   - **Sinkron audio**: upload VO/musik · belum ada (timing perkiraan).
+   - **Sinkron audio**: upload VO/musik (aku scan beat, kata per kata & intonasi — section 14) · belum ada (timing perkiraan).
    - **Posisi**: upload b-roll/screenshot biar kartu nggak nutup muka.
    - **Mesin**: klasik render(t) (overlay stiker) · sinematik GSAP + Bang Motion (section 11).
    Then show storyboard images, then the overlay-text form, then render.
@@ -111,11 +111,12 @@ Use when Rhara wants overlays for her own videos (e.g. brand TikTok/IG). Approac
 - Safe zones: hook in the top third (y≈280–800), lists/tags y≈1000–1450 left-aligned, lower third ≤ y≈1600; keep x>940 between y≈900–1550 free (TikTok right rail). Remind Rhara she can move/scale the layer if it covers the face.
 - Structure per video: label pill + hook lines (0–4.5s) → hook collapses, compact header pill stays at top → beat-by-beat cards following the script (numbered tags, do/don't cards, checklist, timer…) → CTA (follow / chat admin lower third with brand badge + pill growing out of it, address line).
 - Font trio with fixed roles: heavy display (Archivo Black) for hook lines; friendly sans (DM Sans 600–800) for labels/body/meta; bold serif italic (Crimson Text Bold Italic) for ONE emotional accent word per line in an accent color, with a butter highlight bar swiping in behind it.
-- Sticker look: cream cards with 4px ink border + hard offset ink shadow (no blur — keeps chroma key clean), slight alternating tilt (±1–2°), gentle float.
+- Sticker look (ONE option, not the default): cream cards with 4px ink border + hard offset ink shadow (no blur — keeps chroma key clean), slight alternating tilt (±1–2°), gentle float. Rhara disliked every design being a card and a dark outline on every element. Ask the visual style first; card-free options: kinetic typography (text straight on the video, mixed sizes, white + palette accents, soft shadow — picked for brand 12.12), marker/highlight per line (TikTok text style), editorial lockup. Outline is her choice: none + soft shadow, dark-red, white, or ink. Red text sinks into busy shop backgrounds — keep text white/yellow there.
 - Emoji: never use system emoji. Draw them as SVG in one style (palette gradients + ink outline): eyes (pupils glance), grimace (sweat drop), worried face, pointing hand, fist (squeeze pulse), check (tick draws on), cross, pin, chat bubble, 4-point sparkles (twinkle). Pin each emoji to the corner of the card it belongs to every frame (`stick()` from offsetLeft/offsetWidth) so it never covers text.
 - Motion: entrances expoOut 0.55–0.6s; backOut overshoot kept small (c1≈1.2); dot → pill morphs for labels; stagger 0.12–0.2s; holds float ±3–6px; exits scaleY/scale + fade 0.35–0.4s; no shake, no flashing.
 - Countdown timer: cream disc + track ring + gradient progress ring + big number sliding per second + orbiting dots; at 0 iris-close, then circle → pill result ("LEPAS!").
-- Deliver per video: `_PREVIEW.mp4` (overlay on a blurred sample photo), `_GREENSCREEN.mp4` (pure #00FF00, CapCut: Overlay → Chroma key/Hapus warna), and `_ALPHA.mov` (ProRes 4444, ~60MB, CapCut desktop) only on request. One ffmpeg call with `split=3` makes all three from the PNG pipe:
+- Deliver per video: `_PREVIEW.mp4` (overlay on her own footage when she sent it, otherwise a blurred sample photo), a key-colour file (`_GREENSCREEN.mp4`, pure #00FF00, CapCut: Overlay → Chroma key/Hapus warna) and ALWAYS `_ALPHA.mov` (ProRes 4444, CapCut desktop; 80–150MB for ~20s). When she sends the raw video, also deliver `_EDIT.mp4` with the overlay burned in (same resolution, her audio copied).
+- Key colour must not appear in the overlay: if the palette has green, use magenta #FF00FF (`_MAGENTASCREEN.mp4`); avoid blue keys because the brand logo is blue. Soft shadows leave a fringe on any key colour — recommend the ALPHA file then. One ffmpeg call with `split=3` makes all three from the PNG pipe:
 ```
 [0:v]format=rgba,split=3[a][b][c];color=c=0x00FF00:s=1080x1920:r=30[g];[g][a]overlay=shortest=1,format=yuv420p[gs];
 [1:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=6,loop=-1:1,fps=30[bg];[bg][b]overlay=shortest=1,format=yuv420p[pv];[c]format=yuva444p10le[al]
@@ -176,7 +177,7 @@ When the result goes into CapCut instead of being rendered, point Rhara to the m
 - Event list = the same timestamps used in `render(t)`; keep it in a JSON next to the overlay. Peak ≈ -6 dBFS so it sits under the voice-over.
 - Deliver `_SFX.wav` separately plus muxed `_PREVIEW_SFX.mp4` / `_GREENSCREEN_SFX.mp4`. Background music: suggest CapCut's licensed library; if Rhara gives a track, snap pops to its beats.
 - **Real recordings (preferred when the network is on):** `python engine/openverse_sfx.py whoosh pop click --out sfx/` searches Openverse (no API key, CC0 only), downloads short previews as 48 kHz wav and writes `CREDITS.txt`. Anonymous calls are rate-limited (~1 request/s, HTTP 429 if faster). Pick short takes (whoosh 0.4–0.5s, pop/click 0.1–0.25s, notif 0.3–0.7s, ding ~0.5s, thud trimmed to 0.6s with a fade) and mix at -13 to -17 dB per event. Always deliver the credits file.
-- Event map that worked (brand 11 Des): card in → pop/bubble at the overshoot peak; check tick → click; phone/photo beat → camera shutter; every scene transition → whoosh; punch word / object landing → trimmed thud; logo reveal → ding; chat mockup → bubble per sent message, soft clicks while "mengetik...", notif when the reply lands. Duck SFX ×0.6 while Rhara speaks. Say plainly that Claude can't hear the mix and ask her to check by ear.
+- Event map that worked (brand 11 Des): card in → pop/bubble at the overshoot peak; check tick → click; phone/photo beat → camera shutter; every scene transition (circle wipe, whip, panel, iris, diagonal wipe) → whoosh; punch word / object landing → trimmed thud; logo reveal → ding; chat mockup → bubble per sent message, soft clicks while "mengetik...", notif when the reply lands. Duck SFX ×0.6 while Rhara speaks. Claude can measure the mix (section 14: levels, waveform) but not judge how it feels — say so and ask her to check by ear.
 - **Placing recordings:** trim leading silence (start at the first sample above ~3% of peak) before placing; align each whoosh so its LOUDEST point lands on the cut, not its start; pops/clicks start on the overshoot peak / press frame. After mixing, render a waveform (`ffmpeg … showwavespic`) and look at it: no single event (e.g. a bright ding) should tower over the rest — pull it down 5–7 dB. Fewer, meaningful events sound more professional than one sound per text line.
 - **Synthesized fallback is second best.** Raw filtered noise + bare sine pops sound "aneh" (Rhara rejected them). If you must synthesize, use brown-noise whooshes with a moving low-pass and stereo pan, pitched pops with a soft click, sub thuds, bell partials (1, 2, 3.01, 4.2) for chimes, a light room reverb — and tell the user real recordings need the network setting above.
 - earshot (Leonxlnx) can make/judge sounds, but installing it was blocked in the sandbox; don't rely on it.
@@ -184,7 +185,7 @@ When the result goes into CapCut instead of being rendered, point Rhara to the m
 ## 11. Cinematic mode: GSAP + Bang Motion rules
 Use for full-frame pieces (showreels, explainers, feed/promo videos, openers) or whenever Rhara picks "sinematik" in the intake. Overlay mode (section 8) keeps the sticker look; borrow only the motion-blur and easing ideas there, and keep blur light so the chroma key stays clean. Rules adapted from the MIT-licensed Bang Motion skill (Bang Tutorial); approved by Rhara after the "Kinetic sebelum vs sesudah" test (`examples/kinetic-gsap/`).
 
-**Engine.** Load GSAP locally (`vendor/gsap.min.js`, copy it next to the HTML; CDNs are blocked in the sandbox). Build one `gsap.timeline({paused:true})`, use `immediateRender:false` on every `fromTo`, pad the end with `tl.set({},{},DUR)`, and expose `window.render=t=>{tl.seek(t,false); …per-frame extras…}` so `engine/render.py` works unchanged. Everything must be a function of t: no `Math.random()` at render time, no CSS animations.
+**Engine.** Load GSAP locally (`vendor/gsap.min.js`, copy it next to the HTML; CDNs are blocked in the sandbox). Build one `gsap.timeline({paused:true})`, use `immediateRender:false` on every `fromTo`, pad the end with `tl.set({},{},DUR)`, and expose `window.render=t=>{tl.seek(t,false); …per-frame extras…}` so `engine/render.py` works unchanged. Everything must be a function of t: no `Math.random()` at render time, no CSS animations. Never put an HTML comment inside `<style>` (it kills the first @font-face).
 
 **Write a style brief first** (in the reply, 3–5 lines): mood, palette roles, font pair, camera plan, transition per cut. Then code.
 
@@ -240,7 +241,7 @@ with sync_playwright() as p:
 ```
 Usage: `python3 render.py chk/f 0 "0.5,2,4.2"` for stills; `python3 render.py out.mp4 13.6` for the video. Write check stills into a fresh folder each round (don't bulk-delete). Check sheet: `ffmpeg -i out.mp4 -vf "fps=4,scale=180:-1,tile=11x5" sheet.jpg`.
 
-Audio: no music unless Rhara gives a track; if given, detect onsets (RMS diff peaks) and snap slams/pops/cuts to them, then mux with ffmpeg.
+Audio: no music unless Rhara gives a track; if given, run the audio scan (section 14) and snap slams/pops/cuts to its `beats`/`onsets` (big moments on `drops`), then mux with ffmpeg.
 
 ## Rules from Rhara
 - Colors, shapes and branding change per project — adapt, never copy the references.
@@ -250,19 +251,22 @@ Audio: no music unless Rhara gives a track; if given, detect onsets (RMS diff pe
 - When animating a character illustration: keep the original design as-is, only add supplementary effects on top.
 - Don't reproduce third-party brand logos from the references.
 - Vary the motion every time: each new video/theme gets its own motion set — never fall back to one favourite entrance (e.g. pop + small bounce on every card). Within one video, give each scene a different In and Out preset from section 9; across videos pick a dominant motion family that fits the theme (playful/plot twist → bouncy & rotate; edukasi/tips → slides, wipes, line reveals; promo/CTA → zoom & tap). List which preset goes on which scene before rendering. Cap big-overshoot presets (e.g. Zoom Bounce it 1.65×) on large cards so they never leave the frame.
-- When a VO file is given, sync every card entrance, stamp, highlight and chip to the VO (detect phrase timing from silences) and start entrances early enough that the card is fully visible when its phrase starts.
+- When a VO file is given, sync every card entrance, stamp, highlight and chip to the VO (word timestamps + pauses from the audio scan, section 14) and start entrances early enough that the card is fully visible when its phrase starts.
 - Poll/voting cards that the VO asks as a question stay unanswered: highlight each option as it is spoken, then a "?" — never a tap that picks one.
 - Don't draw clothing (jeans/jacket) as stickers; use the real brand logo (vector) and neutral icons (chat bubble, sparkles) instead.
 - Overlay text approval: before rendering, show EVERY text that will appear as an editable form widget (one field per element, prefilled) and render only after Rhara submits it. Placeholders from the content plan (model names, results, proof) must be flagged.
 - No "#1 / #2" style numbering or other unusual typing unless Rhara confirms it first (use words like "PERTAMA", or icons instead of numbers when she asks).
 - No pointing-hand emoji (can read as a middle finger) — use round arrow badges. Check face emoji expressions read correctly (worried ≠ angry: brows rise toward the center).
 - Keep Rhara's own typing exactly as she wrote it in the form (spacing, "!!", spelling).
+- Show the design before rendering: a storyboard image of EVERY scene (stills of the real overlay over her footage), wait for her OK, and when she asks for a change re-show the design instead of re-rendering everything.
+- CTA arrows point at the TikTok profile avatar on the right rail (≈ x 986, y 866 on 1080×1920, above like/comment): curved arrow drawn on from the CTA + pulsing ring around the avatar. CTA wording: "Yuk ke Nama Brand" (not "cus").
+- Never add text she didn't approve (no extra labels like "notes curhat"); emoji she types become SVG icons.
 - No system emoji anywhere (also not in showreels); draw icons as SVG.
 - Rhara's GitHub repo (rharabee022/Skill-AI-Motion-Overlay-Motion-Rendang., branch main) mirrors this skill + engine; push to it only after she confirms.
 
 ## 12. Editing Rhara's own footage (cut + inserts)
 When she sends a raw video and says "cut aja, yang penting jangan sampai dihapus semua":
-- Map the footage first: 2 fps tile sheet for beats, a grid still (red lines every 200 px) for face/product position, RMS per 0.1 s for where she speaks (often only the first seconds). Match it to the content-calendar row for that date (hook, script beats, caption).
+- Map the footage first: 2 fps tile sheet for beats, a grid still (red lines every 200 px) for face/product position, audio scan with `--words` (section 14) for where and what she speaks (often only the first seconds). Match it to the content-calendar row for that date (hook, script beats, caption).
 - Keep every beat she filmed; trim long holds and place 2–3s full-frame cinematic inserts (section 11) between beats, plus an end card. Let inserts cover the tail of one shot and the head of the next, so the base edit is mostly straight cuts of her clip. Unseen parts of a shot (covered by an insert) can be reused later, e.g. as live footage behind the end card.
 - Build: base edit with ffmpeg trim/concat, then one HTML page rendered as transparent PNG → `qtrle` .mov (opaque during inserts, stickers over footage), overlay onto the base, keep her audio.
 - **Check the base length against the motion timeline** (`ffprobe -count_frames`); pad with `tpad=stop_mode=clone` so the end card is never cut off (the WA number went missing once).
@@ -274,7 +278,7 @@ Studied Dec 2026 (HeyGen HyperFrames Apache-2.0; OneTake PolyForm **Noncommercia
 
 **Plan before building (all five agree).**
 - Three concepts that differ in their central idea (one element transforming through everything / one camera move through scale / before-after split / chain reaction / collage / a UI reel…), each with its hook frame, what carries every boundary and its look. Rhara picks (or says "gabungan" — then combine them as chapters of one film, each chapter keeping its own grammar).
-- Beat sheet: `t · beat · what moves · what is still · what carries into the next beat`. Lock cuts to the music grid (detect BPM by onset autocorrelation) but never cut on every beat; vary shot length ≥4×.
+- Beat sheet: `t · beat · what moves · what is still · what carries into the next beat`. Lock cuts to the music grid (`beats` from the audio scan, section 14) but never cut on every beat; vary shot length ≥4×.
 - Write the "reads" (Animation Base): what the viewer must understand per moment, one read at a time. Hold text ≥ letters/15 + 1.5 s after it lands (Lemo). A typed label must be finished long before it leaves — Rhara caught "outfit h" as a typo.
 
 **Carry, don't replace (OneTake).** At every boundary something on screen survives and becomes the next beat: the video shrinks (size first, then position) into a torn paper piece of the collage; three slam words fly back and close up into the lockup; a collage piece (the shirt) grows into a printed photo whose image comes alive as video, then the print opens to full frame. Mutually exclusive scenes swapped with display:none are slides. Hard cuts only for bursts of hits.
@@ -293,3 +297,87 @@ Studied Dec 2026 (HeyGen HyperFrames Apache-2.0; OneTake PolyForm **Noncommercia
 **Sound (Lemo/OneTake).** Judge order: sound, rhythm, camera, picture. One CC0 music bed (Openverse, credit it) at about −17 dB under the SFX; recorded foley only on visible actions (whoosh peak on the cut, a soft thud on each slam word, pops on collage landings, keys while a label types); at least one real silence (~0.8 s, music gated to 0) right before the reveal, and the first sound after it is the most important one (a chime on the lockup). Fewer events than beats. Never synthesised imitations when recordings are reachable.
 
 **Check before showing.** Contact sheet of stills at every beat and mid-transition, then a 2 fps tile sheet of the MP4; look for text crossing the frame edge, text over a same-colour background (white tagline on a white shirt → put it in a dark pill), and pieces covering the read.
+
+## 14. Listening: audio scan (beat, words, intonation)
+Claude can't hear, but it can measure. Run this on every song, VO or raw video Rhara sends, before timing anything. Same script as `engine/audio_scan.py` in this repo.
+
+**Setup (once per session):** `pip install --break-system-packages -q librosa soundfile faster-whisper matplotlib`. The speech-to-text model downloads from Hugging Face on first use (`small` ≈ 460 MB, ~9 s for 10 s of audio on 2 CPUs; `--model medium` for hard audio). Needs `huggingface.co` and `*.hf.co` in Allowed websites (Rhara added them Dec 2026). If blocked: beat and pitch still work; ask her to paste the script/lyrics or CapCut auto-captions and align them to the pauses.
+
+**What to read from it:**
+- Song: `tempo`, `beats` (cut/pop grid), `onsets` (drum hits for small pops), `drops` (energy jumps → hero moment / scene change), `energy` per 0.5 s (calm vs busy parts), `key` (mood hint only). Ignore tempo/key/drops on a VO-only file.
+- VO / talking head (`--words`): word timestamps `s`/`e`, `pauses` ≥ 0.3 s (scene boundaries), `emph` = words she says clearly higher or louder than her average → candidates for the punch word / accent highlight. Still offer them in the overlay-text form; never decide for her.
+- Always pass brand words with `--prompt "Nama Brand, denim, grosir"` — without it "ke Nama Brand" came out as "kepiksi jang". Whisper can drop or mishear words: the approved overlay text and the content-plan script win, the scan only gives timing.
+- Lyrics over loud music transcribe poorly (no vocal separation here); prefer lyrics she pastes, aligned to beats.
+- When timing matters, show Rhara the `.png` (waveform + red beats + blue drops; pitch line with the words, bold = emphasised) so she can say "drop-nya bukan di situ".
+- Taste stays hers: report what was measured, ask her to check the feel by ear.
+
+```python
+# audio_scan.py — python3 audio_scan.py <song|vo|video> <out_prefix> [--words] [--model small|medium] [--prompt "Nama Brand, denim"]
+# -> <out>.json (tempo, beats, onsets, energy, drops, key, words w/ pitch+loudness, pauses) + <out>.png
+import sys, json, subprocess, numpy as np, librosa
+src, out = sys.argv[1], sys.argv[2]
+WORDS = '--words' in sys.argv
+MODEL = sys.argv[sys.argv.index('--model')+1] if '--model' in sys.argv else 'small'
+PROMPT = sys.argv[sys.argv.index('--prompt')+1] if '--prompt' in sys.argv else None  # brand/product words
+wav = out + '_16k.wav'
+subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-vn','-ac','1','-ar','16000',wav], check=True)
+y, sr = librosa.load(wav, sr=16000)
+dur = len(y)/sr; R = {'duration': round(dur,2)}
+
+# beat / tempo / hits
+tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units='time', hop_length=128)  # 8 ms grid
+R['tempo'] = round(60/float(np.median(np.diff(beats))),1) if len(beats) > 3 else round(float(np.atleast_1d(tempo)[0]),1)
+R['beats'] = [round(float(b),3) for b in beats]
+R['onsets'] = [round(float(o),3) for o in librosa.onset.onset_detect(y=y, sr=sr, units='time', backtrack=True, hop_length=128)]
+
+# energy per 0.5 s (0..1) + biggest rises = drop / chorus candidates
+hop = sr//2; rms = np.array([np.sqrt(np.mean(y[i:i+hop]**2)) for i in range(0, len(y), hop)])
+e = rms/(rms.max()+1e-9); R['energy'] = [round(float(v),3) for v in e]
+rise = np.convolve(np.diff(e, prepend=e[0]), np.ones(4), 'same')
+D = []
+for i in np.argsort(rise)[::-1]:  # strongest rises, at least 4 s apart
+    if rise[i] > 0.15 and all(abs(i-j) >= 8 for j in D): D.append(i)
+    if len(D) == 3: break
+R['drops'] = sorted(round(float(i*0.5),1) for i in D)
+
+# key (Krumhansl)
+ch = librosa.feature.chroma_cqt(y=y, sr=sr).mean(1)
+maj = np.array([6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88]); mnr = np.array([6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17])
+N = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
+sc = [(np.corrcoef(ch, np.roll(p,k))[0,1], N[k]+m) for k in range(12) for p,m in ((maj,' major'),(mnr,' minor'))]
+R['key'] = max(sc)[1]
+
+# intonation: pitch (Hz) + loudness every 10 ms
+f0, vf, _ = librosa.pyin(y, fmin=70, fmax=500, sr=sr, hop_length=160)
+loud = librosa.feature.rms(y=y, hop_length=160)[0]; ft = librosa.times_like(f0, sr=sr, hop_length=160)
+
+if WORDS:
+    from faster_whisper import WhisperModel
+    m = WhisperModel(MODEL, device='cpu', compute_type='int8')
+    segs, _ = m.transcribe(y.astype(np.float32), language='id', word_timestamps=True, vad_filter=True, initial_prompt=PROMPT)  # array, not path (PyAV clash)
+    W = [{'w': w.word.strip(), 's': round(w.start,2), 'e': round(w.end,2)} for s in segs for w in s.words]
+    for w in W:
+        k = (ft >= w['s']) & (ft <= w['e']); p = f0[k]; p = p[~np.isnan(p)]
+        w['pitch'] = round(float(np.median(p)),1) if len(p) else None
+        w['loud'] = round(float(loud[k].mean()),4) if k.any() else 0
+    P = np.array([w['pitch'] for w in W if w['pitch']]); L = np.array([w['loud'] for w in W])
+    for w in W:  # emphasis = clearly higher or louder than her average -> punch word candidate
+        zp = (w['pitch']-P.mean())/(P.std()+1e-9) if w['pitch'] and len(P) > 2 else 0
+        zl = (w['loud']-L.mean())/(L.std()+1e-9) if len(L) > 2 else 0
+        w['emph'] = bool(zp > 1 or zl > 1)
+    R['words'] = W
+    R['pauses'] = [[W[i]['e'], W[i+1]['s']] for i in range(len(W)-1) if W[i+1]['s']-W[i]['e'] >= 0.3]
+
+json.dump(R, open(out+'.json','w'), ensure_ascii=False, indent=1)
+
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+fig, ax = plt.subplots(2, 1, figsize=(14,5), sharex=True)
+ax[0].plot(np.arange(len(y))/sr, y, lw=.3, c='#888'); [ax[0].axvline(b, c='#e4572e', lw=.6) for b in R['beats']]
+[ax[0].axvline(d, c='#2e86ab', lw=2) for d in R['drops']]; ax[0].set_title(f"{R['tempo']} BPM · {R['key']} · merah = beat, biru = drop")
+ax[1].plot(ft, f0, c='#c2185b', lw=1.2); ax[1].set_ylabel('nada (Hz)')
+for w in R.get('words', []):
+    if w['pitch']: ax[1].text(w['s'], w['pitch'], w['w'], fontsize=7, color='#000' if w['emph'] else '#999', weight='bold' if w['emph'] else 'normal')
+plt.tight_layout(); plt.savefig(out+'.png', dpi=110)
+print(json.dumps({k: R[k] for k in ('duration','tempo','key','drops')}), len(R['beats']), 'beats', len(R.get('words',[])), 'words')
+```
+Tested Dec 2026: 120 BPM click track → 120.0 BPM, drop found at the right second; Indonesian test VO → full word timing, pauses and pitch line.
