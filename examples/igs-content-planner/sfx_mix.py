@@ -28,7 +28,7 @@ def add(t,name,g,pan=0.0,align_peak=False):
 # event map (timings from render(t)); whooshes peak on the cut
 add(0.30,'pop2',-15)
 add(0.75,'wh_swipe',-22,-.5,True); add(1.25,'wh_swipe',-22,.5,True)
-add(1.68,'thud_bass',-11)
+add(1.50,'popS',-17); add(2.45,'thud_bass',-11)
 add(4.45,'wh_back',-14,0,True)          # push-through: suck-in into the flood
 add(4.95,'popS',-17)
 add(5.20,'thud_light',-15)
