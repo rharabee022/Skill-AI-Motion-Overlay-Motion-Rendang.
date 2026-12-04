@@ -33,6 +33,7 @@ motionrendang/
     ├── kinetic-gsap/
     │   ├── index.html               # demo mode sinematik: kinetic typography 10 detik (GSAP + aturan Bang Motion)
     │   └── logo.svg
+    ├── footage-mix-edit/            # edit video sendiri 21 dtk: slam kata + transisi di beat → kolase halftone → foto cetak hidup (SKILL §13)
     └── igs-content-planner/         # IG Story jualan 28 dtk: UI mockup app asli, harga, CTA + placeholder logo/link
         ├── template.html + text.json + build.py   # teks diedit di text.json, lalu build.py → index.html
         ├── ui/*.png                 # screenshot app asli (dirender dari HTML-nya, bukan digambar ulang)

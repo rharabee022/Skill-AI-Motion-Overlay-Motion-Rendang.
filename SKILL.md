@@ -268,3 +268,28 @@ When she sends a raw video and says "cut aja, yang penting jangan sampai dihapus
 - **Check the base length against the motion timeline** (`ffprobe -count_frames`); pad with `tpad=stop_mode=clone` so the end card is never cut off (the WA number went missing once).
 - Text and picture must tell the same thing: "contohnya supplier jeans satu ini" needs the visual to point at brand (arrow → PX card → iris into the store shot), not a generic icon. Compute iris/mask centers from the element's on-screen rect (`getBoundingClientRect`) while the camera rig moves.
 - End cards need a payoff, not a static hold. Chat-app ending that worked: phone mockup (PX avatar + WA number in the header, image bubble cropped from her footage, skeleton bubbles without text, "mengetik...", ticks turn blue), then zoom out: the coral background fades while the phone shrinks to 60% and floats over live store footage, and a cream WA pill with the number pops below it. No real app logo.
+
+## 13. Lessons from HyperFrames, OneTake, Lemo-Opuscar, Collage B-roll, Claude Animation Base
+Studied Dec 2026 (HeyGen HyperFrames Apache-2.0; OneTake PolyForm **Noncommercial** — use its ideas, never copy its code or looks into paid work; Lemo-Opuscar docs CC BY-NC, code MIT, films you make are yours; gbro-collage-broll MIT but needs Gemini + Codex image_gen; Claude Animation Base MIT, its Clawd mascot is Anthropic's — never draw it). Worked example: `examples/footage-mix-edit/`.
+
+**Plan before building (all five agree).**
+- Three concepts that differ in their central idea (one element transforming through everything / one camera move through scale / before-after split / chain reaction / collage / a UI reel…), each with its hook frame, what carries every boundary and its look. Rhara picks (or says "gabungan" — then combine them as chapters of one film, each chapter keeping its own grammar).
+- Beat sheet: `t · beat · what moves · what is still · what carries into the next beat`. Lock cuts to the music grid (detect BPM by onset autocorrelation) but never cut on every beat; vary shot length ≥4×.
+- Write the "reads" (Animation Base): what the viewer must understand per moment, one read at a time. Hold text ≥ letters/15 + 1.5 s after it lands (Lemo). A typed label must be finished long before it leaves — Rhara caught "outfit h" as a typo.
+
+**Carry, don't replace (OneTake).** At every boundary something on screen survives and becomes the next beat: the video shrinks (size first, then position) into a torn paper piece of the collage; three slam words fly back and close up into the lockup; a collage piece (the shirt) grows into a printed photo whose image comes alive as video, then the print opens to full frame. Mutually exclusive scenes swapped with display:none are slides. Hard cuts only for bursts of hits.
+
+**Footage edits.**
+- Measure the footage first: frame-difference motion energy → peaks = hand flips / hair flips = cut points (cut on action). Map 4 fps strips around the peaks to pick in/out.
+- Phone `.mov` files are often stored landscape with rotation metadata: let ffmpeg auto-rotate when extracting (`-vf scale=1080:1920`), then work in 1080×1920.
+- Footage in HTML: extract frames as JPG per clip, `render(t)` is async and awaits `img.decode()` for the current frame (deterministic, no `<video>` seeking). `engine/render.py` awaits it.
+- Each cut gets its own transition on the beat: whip pan with directional blur, zoom-through (outgoing scales 1→2.4 with blur, incoming 1.4→1), wavy brand band (`bandPath`), iris from the face. Punch-in 1.08→1 on every incoming clip, slow push while holding.
+- Kinetic slam words sit on the lower third (shirt area, never the face), fitted to ≤900px wide, white/pink with a soft plum shadow.
+
+**Collage look without AI (from gbro-collage-broll).** Halftone duotone (plum dots on cream, cell 8px, contrast up) cut out with torn edges (`examples/footage-mix-edit/halftone.py`), one piece kept in colour for the product (the shirt print), flat paper ground from the palette, colour-paper accents, tape strips. Pieces enter on a **12 fps stepped clock** (stop-motion), backOut, alternating sides, then leave the same way. Don't add hand-drawn circles/doodles around the product unless Rhara asks (she removed one).
+
+**Camera (OneTake/Lemo).** Every shot has a reason; ≥4 different moves; key the subject slightly ahead, hold dead still on the important read; rests make moves land. Zoom never shows past the footage edge.
+
+**Sound (Lemo/OneTake).** Judge order: sound, rhythm, camera, picture. One CC0 music bed (Openverse, credit it) at about −17 dB under the SFX; recorded foley only on visible actions (whoosh peak on the cut, a soft thud on each slam word, pops on collage landings, keys while a label types); at least one real silence (~0.8 s, music gated to 0) right before the reveal, and the first sound after it is the most important one (a chime on the lockup). Fewer events than beats. Never synthesised imitations when recordings are reachable.
+
+**Check before showing.** Contact sheet of stills at every beat and mid-transition, then a 2 fps tile sheet of the MP4; look for text crossing the frame edge, text over a same-colour background (white tagline on a white shirt → put it in a dark pill), and pieces covering the read.
