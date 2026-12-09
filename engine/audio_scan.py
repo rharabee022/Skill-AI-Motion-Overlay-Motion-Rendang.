@@ -1,4 +1,4 @@
-# audio_scan.py — python3 audio_scan.py <song|vo|video> <out_prefix> [--words] [--model small|medium] [--prompt "Nama Brand, denim"]
+# audio_scan.py — python3 audio_scan.py <song|vo|video> <out_prefix> [--words] [--model small|medium] [--prompt "Nama Brand, produk"]
 # -> <out>.json (tempo, beats, onsets, energy, drops, key, words w/ pitch+loudness, pauses) + <out>.png
 import sys, json, subprocess, numpy as np, librosa
 src, out = sys.argv[1], sys.argv[2]

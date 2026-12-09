@@ -27,14 +27,9 @@ motionrendang/
 │   └── gsap.min.js          # GSAP 3.12.5, dipakai mode sinematik (offline, tanpa CDN)
 ├── fonts/                   # Archivo Black, Anton, DM Sans, Crimson Text, Lora Italic, Montserrat (lisensi OFL)
 └── examples/
-    ├── contoh-overlay-des-w1/        # overlay brand Desember week 1 (4 konten)
-    │   ├── overlay.html             # ?c=1 (1 Des), ?c=2 (3 Des), ?c=3 (4 Des), ?c=4 (5 Des)
-    │   └── sfx_*.json               # daftar sound effect per konten
-    ├── contoh-feed-06okt/
-    │   └── index.html               # animasi feed "06 Okt" hal. 19–21 (butuh foto, lihat catatan)
     ├── kinetic-gsap/
     │   ├── index.html               # demo mode sinematik: kinetic typography 10 detik (GSAP + aturan Bang Motion)
-    │   └── logo.svg
+    │   └── logo.svg                 # placeholder logo, ganti pakai logo kamu
     ├── footage-mix-edit/            # edit video sendiri 21 dtk: slam kata + transisi di beat → kolase halftone → foto cetak hidup (SKILL §13)
     └── igs-content-planner/         # IG Story jualan 28 dtk: UI mockup app asli, harga, CTA + placeholder logo/link
         ├── template.html + text.json + build.py   # teks diedit di text.json, lalu build.py → index.html
@@ -94,15 +89,15 @@ Cara install ffmpeg kalau belum ada:
 Render beberapa detik tertentu jadi PNG buat ngecek layout:
 
 ```bash
-python engine/render.py examples/contoh-overlay-des-w1/overlay.html chk/des01 \
-  --mode stills --query c=1 --times 1.5,7,15
+python engine/render.py my-overlay/overlay.html chk/ov01 \
+  --mode stills --times 1.5,7,15
 ```
 
 ### 2. Render overlay (green screen + preview)
 
 ```bash
-python engine/render.py examples/contoh-overlay-des-w1/overlay.html out/des01 \
-  --mode overlay --query c=1 --preview-bg foto_contoh.jpg
+python engine/render.py my-overlay/overlay.html out/ov01 \
+  --mode overlay --preview-bg foto_contoh.jpg
 ```
 
 Hasilnya:
@@ -114,8 +109,8 @@ Tambahin `--alpha` kalau mau versi transparan `out/des01_ALPHA.mov` (ProRes 4444
 ### 3. Tambah sound effect
 
 ```bash
-python engine/sfx.py examples/contoh-overlay-des-w1/sfx_1_01des_spill-katalog.json out/des01_SFX.wav \
-  --mux out/des01_GREENSCREEN.mp4 out/des01_PREVIEW.mp4
+python engine/sfx.py my-overlay/sfx.json out/ov01_SFX.wav \
+  --mux out/ov01_GREENSCREEN.mp4 out/ov01_PREVIEW.mp4
 ```
 
 Hasilnya `out/des01_SFX.wav`, `out/des01_GREENSCREEN_SFX.mp4`, dan `out/des01_PREVIEW_SFX.mp4`.
@@ -155,19 +150,19 @@ Highlight di belakang teks diukur dari bentuk huruf asli (`alignBar()`), jadi se
 
 ```bash
 python engine/audio_scan.py lagu.mp3 scan/lagu                                   # BPM, beat, drop
-python engine/audio_scan.py vo.m4a scan/vo --words --prompt "Nama Brand, denim"  # + kata per kata & intonasi
+python engine/audio_scan.py vo.m4a scan/vo --words --prompt "Nama Brand, produk"  # + kata per kata & intonasi
 ```
 
-Hasilnya `scan/*.json` (dipakai buat timing animasi dan SFX) dan `scan/*.png` (waveform + garis beat merah + drop biru, di bawahnya garis nada dengan kata-katanya; kata tebal = diucapkan lebih tinggi/keras). Video (.mp4/.mov) juga bisa langsung, suaranya diambil otomatis. `--prompt` diisi nama brand/produk biar nggak salah dengar (tanpa itu "ke Nama Brand" kebaca "kepiksi jang"). Pertama kali jalan, model speech-to-text (`small`, sekitar 460 MB) diunduh dari Hugging Face; pakai `--model medium` kalau suaranya susah. Lirik di lagu yang musiknya ramai hasilnya kurang akurat, lebih baik paste liriknya.
+Hasilnya `scan/*.json` (dipakai buat timing animasi dan SFX) dan `scan/*.png` (waveform + garis beat merah + drop biru, di bawahnya garis nada dengan kata-katanya; kata tebal = diucapkan lebih tinggi/keras). Video (.mp4/.mov) juga bisa langsung, suaranya diambil otomatis. `--prompt` diisi nama brand/produk biar nggak salah dengar (tanpa itu nama brand sering salah dengar). Pertama kali jalan, model speech-to-text (`small`, sekitar 460 MB) diunduh dari Hugging Face; pakai `--model medium` kalau suaranya susah. Lirik di lagu yang musiknya ramai hasilnya kurang akurat, lebih baik paste liriknya.
 
 ### 4. Render animasi halaman (non-overlay)
 
 ```bash
-python engine/render.py examples/contoh-feed-06okt/index.html out/feed06okt \
+python engine/render.py my-feed/index.html out/feed \
   --mode video --size 1080x1350 --dur 13.6
 ```
 
-> Catatan: contoh `contoh-feed-06okt` butuh foto `ph19.jpg`, `ph20.jpg`, dan `ph21.jpg` di folder yang sama. Foto itu nggak ikut di-commit. Pakai foto asli resolusi penuh dari Canva biar hasilnya tajam.
+> Catatan: `my-feed/index.html` dibikin Claude dari desain kamu sendiri (halaman Canva, foto produk, atau brief).
 
 ### 5. Mode sinematik (GSAP + aturan Bang Motion)
 
@@ -210,19 +205,23 @@ Cara kerjanya: animasi disusun di satu timeline GSAP yang di-pause, lalu `render
 - **Claude.ai:** Settings, lalu Capabilities, lalu Skills. Upload folder ini (atau zip yang isinya `SKILL.md`).
 - **Claude Code:** copy folder ini ke `~/.claude/skills/motionrendang/`, jadi isinya `~/.claude/skills/motionrendang/SKILL.md`.
 
-Cara manggilnya: `/motionrendang` lalu brief-nya, misalnya `/motionrendang overlay brand Desember week 2`.
+Cara manggilnya: `/motionrendang` lalu brief-nya, misalnya `/motionrendang overlay buat video review skincare`.
+
+### Baru install? Coba dulu
+
+Ketik `/motionrendang` aja (atau "coba skill ini"). Claude bakal **nanya dulu kamu mau bikin apa** (animasi desain, overlay buat video talking-head, kinetic typography, bumper, dll), brand/produk/topik kamu, teks, warna, dan aset yang ada. Hasil tesnya dibikin dari jawaban kamu sendiri, bukan dari brand lain. Folder `examples/` cuma contoh teknik.
 
 ---
 
 ## Bikin overlay baru (alur kerja)
 
-1. Ambil isi konten (Hook, Script, Caption) dari Content Calendar.
+1. Ambil isi konten (Hook, Script, Caption) dari content calendar brand kamu, atau tulis brief-nya langsung.
 2. **Konfirmasi semua teks overlay ke Rhara dulu** lewat form yang bisa diedit. Teks baru dipakai setelah disetujui.
-3. Copy `examples/contoh-overlay-des-w1/overlay.html`, lalu ubah teks dan timing di bagian `C[1]` sampai `C[4]`.
+3. Claude bikin `overlay.html` baru dari teks yang udah disetujui (teks dan timing per konten ada di satu blok).
 4. Cek pakai `--mode stills`, render `--mode overlay`, tambah sound pakai `sfx.py`.
 
 Aturan gaya (lengkapnya di `SKILL.md`):
-- Warna boleh banyak asal selaras (biru denim + aksen kuning/coral/pink + krem + navy).
+- Warna boleh banyak asal selaras (satu keluarga warna dingin + aksen hangat + krem + satu warna gelap buat teks), diambil dari palet brand kamu.
 - Font ada tiga, masing-masing punya peran: Archivo Black (judul), DM Sans (label), Crimson Italic (1 kata aksen).
 - Jangan pakai "#1 / #2" atau tulisan aneh lain tanpa konfirmasi.
 - Jangan pakai emoji tangan menunjuk (bisa kebaca jari tengah). Ganti panah bulat.

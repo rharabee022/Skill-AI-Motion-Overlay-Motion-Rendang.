@@ -11,9 +11,9 @@ Modes
   stills   -> <out>_<t>.png for every time given in --times
 
 Examples
-  python engine/render.py examples/contoh-feed-06okt/index.html out/feed --mode video --size 1080x1350 --dur 13.6
-  python engine/render.py examples/contoh-overlay-des-w1/overlay.html out/des01 --mode overlay --query c=1 --preview-bg my_photo.jpg
-  python engine/render.py examples/contoh-overlay-des-w1/overlay.html chk/des01 --mode stills --query c=1 --times 1.5,7,15
+  python engine/render.py examples/kinetic-gsap/index.html out/kinetic --mode video --size 1080x1920
+  python engine/render.py my-overlay/overlay.html out/ov01 --mode overlay --preview-bg my_photo.jpg
+  python engine/render.py my-overlay/overlay.html chk/ov01 --mode stills --times 1.5,7,15
 """
 import argparse, os, shutil, subprocess, sys
 from pathlib import Path

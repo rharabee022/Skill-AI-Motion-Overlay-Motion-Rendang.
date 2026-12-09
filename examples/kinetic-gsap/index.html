@@ -31,11 +31,11 @@ html,body{margin:0;background:#000}
  <div class="f" id="bg2" style="background:radial-gradient(60% 40% at 50% 45%,#ffe98f,transparent 70%),linear-gradient(180deg,#FFD95A,#F7C33A);clip-path:circle(0% at 50% 50%)"></div>
  <div class="f" id="bg3" style="background:radial-gradient(70% 50% at 50% 30%,#ff9d80,transparent 70%),linear-gradient(170deg,#FF7A59,#E85F3E);clip-path:inset(100% 0 0 0)"></div>
  <div id="world">
-  <div class="ghost" id="gh" style="top:620px;left:0;color:#16181F">jeans jeans jeans</div>
+  <div class="ghost" id="gh" style="top:620px;left:0;color:#16181F">motion motion motion</div>
   <div class="sc" id="s1"><div class="line" id="l1" style="top:760px;color:var(--ink);filter:url(#mb1)"></div><div class="line" id="l1b" style="top:900px;color:var(--ink);font:700 italic 132px LO;filter:url(#mb1)"></div></div>
   <div class="sc" id="s2"><div class="line" id="l2" style="top:700px;color:#fff;filter:url(#mb2)"></div><div class="line" style="top:840px;color:#fff"><span class="mk" id="mk2"><i></i><span id="mk2t" style="font:700 italic 150px LO;color:#fff;opacity:0;display:inline-block">sekarang</span></span></div></div>
-  <div class="sc" id="s3"><div id="big" style="position:absolute;left:0;right:0;top:600px;text-align:center;font:400 380px/1 AN;color:var(--ink);letter-spacing:4px;filter:url(#mb3);opacity:0">1 SERI</div><div class="line" id="l3" style="top:1080px;text-align:center;color:var(--ink);font:600 104px DM"></div></div>
-  <div class="sc" id="s4"><div id="lg" style="position:absolute;left:190px;top:640px;width:700px;height:345px;clip-path:circle(0% at 50% 50%);background:#fff;border-radius:60px;display:flex;align-items:center;justify-content:center"><img src="logo.svg" style="width:560px"></div><div class="line" id="l4" style="top:1080px;text-align:center;color:#fff;font:600 96px DM;filter:url(#mb4)"></div><div id="ad" style="position:absolute;left:0;right:0;top:1230px;text-align:center;color:#fff;font:500 44px DM;opacity:0">Tempat alamat kamu</div></div>
+  <div class="sc" id="s3"><div id="big" style="position:absolute;left:0;right:0;top:600px;text-align:center;font:400 380px/1 AN;color:var(--ink);letter-spacing:4px;filter:url(#mb3);opacity:0">10 DTK</div><div class="line" id="l3" style="top:1080px;text-align:center;color:var(--ink);font:600 104px DM"></div></div>
+  <div class="sc" id="s4"><div id="lg" style="position:absolute;left:190px;top:640px;width:700px;height:345px;clip-path:circle(0% at 50% 50%);background:#fff;border-radius:60px;display:flex;align-items:center;justify-content:center"><img src="logo.svg" style="width:560px"></div><div class="line" id="l4" style="top:1080px;text-align:center;color:#fff;font:600 96px DM;filter:url(#mb4)"></div><div id="ad" style="position:absolute;left:0;right:0;top:1230px;text-align:center;color:#fff;font:500 44px DM;opacity:0">Tempat alamat / link kamu</div></div>
  </div>
  <div class="grain" id="grainEl"></div>
 </div>
@@ -43,7 +43,7 @@ html,body{margin:0;background:#000}
 <script>
 const $=s=>document.querySelector(s);
 const split=(el,txt)=>{el.innerHTML=txt.split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`).join('<span class="ch">&nbsp;</span>');return el.querySelectorAll('.ch')};
-const c1=split($('#l1'),'Mau mulai'),c1b=split($('#l1b'),'jualan jeans?'),c2=split($('#l2'),'Nggak perlu stok'),c3=split($('#l3'),'isinya 4 pcs'),c4=split($('#l4'),'Mulai di brand');
+const c1=split($('#l1'),'Mau mulai'),c1b=split($('#l1b'),'bikin video?'),c2=split($('#l2'),'Nggak perlu ribet'),c3=split($('#l3'),'cukup dari HTML'),c4=split($('#l4'),'Mulai dari sini');
 const tl=gsap.timeline({paused:true});
 const blur=(id,at,a,b,dur,ease,vert)=>{const o={v:a};tl.fromTo(o,{v:a},{v:b,duration:dur,ease,immediateRender:false,onUpdate:()=>document.getElementById(id).setAttribute('stdDeviation',vert?`${o.v*.08} ${o.v}`:`${o.v} ${o.v*.08}`)},at)};
 const inUp=(ch,id,at,dur=.8,st=.03)=>{tl.fromTo(ch,{opacity:0,yPercent:60,scaleY:1.45},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);blur(id,at,30,0,dur,'power4.out',true)};
