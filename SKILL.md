@@ -468,7 +468,7 @@ Learned Dec 2026 from a 9:16 showcase reel: 17 effects on one talking-head take,
 - If github.com is blocked or the matte fails, say so and offer the effects that need no matte (digital zoom, zoom-through, pull-back, phone mockup, checklist on free wall).
 
 ```python
-# matte.py — python3 -I matte.py in.mp4 alpha.mp4 [--dr 0.36] [--ss 0] [--t 0] [--model rvm_mobilenetv3_fp32.onnx]
+# matte.py (minimal copy; the repo's engine/matte.py adds --warm 150 — always use that one) — python3 -I matte.py in.mp4 alpha.mp4 [--dr 0.36] [--ss 0] [--t 0] [--model rvm_mobilenetv3_fp32.onnx]
 import sys, subprocess, json, numpy as np, onnxruntime as ort, time
 a = sys.argv; src, out = a[1], a[2]
 opt = lambda k, d: a[a.index(k)+1] if k in a else d
@@ -516,3 +516,26 @@ print(f'{n} frames {W}x{H} in {time.time()-t0:.1f}s')
 17. Glass type ✓ — a big extruded glass word mounted on the wall behind the head, in the wall's perspective, refracting the wall, bright rim, soft shadow on the wall, fading/rising in ~0.3 s. Build in Three.js (section 16): extruded text, MeshPhysicalMaterial (transmission 1, roughness ~0.05, thickness ~0.5, ior 1.45) with the footage frame as the scene background so it refracts the wall; render with alpha under the cut-out; shadow = blurred dark copy offset down. (Not test-rendered yet.)
 
 Tested Dec 2026: the matte at both dr values, text behind the head and an outline around the person, on stills. Effects 1–17 are measured recipes: render a still grid of each new one and show it before the full render.
+
+**Runbook (follow in this order; tested end to end Dec 2026 on Rhara's 12 s iPhone clip, all 17 effects in 21 s: `examples/depth-17/`).** Don't rebuild the effects from scratch: copy that example and adapt it.
+1. Footage: iPhone `.MOV` is HEVC, often stored 1920×1080 with rotation 90 and 60 fps. `ffmpeg -i in.MOV -vf "fps=30,scale=1080:1920" -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac src/base.mp4` (ffmpeg auto-rotates). Look at a 2 fps tile sheet.
+2. Matte: `python3 -I engine/matte.py src/base.mp4 src/alpha.mp4 --dr 0.4 --warm 150 --model rvm_mobilenetv3_fp32.onnx`, in the background (≈ 2.2 fps at 1080×1920: a 30 s clip ≈ 7 min). Without `--warm` the first 1–2 s also grabbed a mannequin jacket next to her.
+3. `python3 -I engine/prep_matte.py src/base.mp4 src/alpha.mp4 .` → `f/NNNN.jpg`, `a/NNNN.png` (black + alpha), `plate_raw.png`, `plate_hole.png`. If something hanging right behind her (dark denim on a rack) stays in the matte, rerun with `--roi x0,x1,y0,y1` around it. Check 4–5 cut-outs composited on flat green side by side.
+4. Plate: `python3 -I engine/lama_plate.py plate_raw.png plate_hole.png plate.jpg lama_fp32.onnx` (LaMa ONNX, 208 MB, `huggingface.co/Carve/LaMa-ONNX`). Areas she never leaves are invented by LaMa: fine under a light blur, never sharp. When vertigo or green screen is planned, ask for a 3 s clip of the empty set.
+5. Measure her before placing anything: every 0.5 s take the alpha bbox, head top (first row of the mask) and head centre x (mean of the top 260 px). Every card, chart point and text position comes from these numbers, never guessed.
+6. Copy `examples/depth-17/` (`index.html`, `main.js`, `text.js`, `render.py`), keep only the `fx({...})` blocks the video uses, set each one's `src` (footage second) and `dur`, and move coordinates to the measured head/body. An effect is `{ src, dur, needA, pre(lt), build(B, F), draw(lt, F, X) }`; B = layer behind the person, F = in front; the cut-out is drawn on the `fg` canvas between them.
+7. Text: fill `text.js` from the content plan, then show EVERY text to Rhara in a prefilled editable form. Numbering ("01/17") only when she picks it; left empty = no numbers.
+8. Stills: one per effect at t0 + 0.9 s plus mid-transitions → contact sheet → storyboard image to Rhara. On a fix, re-render only the changed effects' stills.
+9. Render: `python3 render.py index.html Out --video` (JPEG frames, ≈ 5 s of render per second of video). Before sending, look at a 3 fps tile sheet and 4 mid-transition frames.
+
+**Pitfalls met (check every time)**
+- HUD title zone y ≈ 290–460: no card, phone or chart may enter it (they collided in the first round). Cards start at y ≥ 470.
+- Bright footage (white wall, white tee) swallows a yellow label: add soft dark radial scrims behind the title and the label (`#scT`, `#scB`, rgba(0,0,0,.34–.40)) plus a double text-shadow. A scrim is an overlay, not grading. Turn it off on dark or flat backgrounds (green screen, paper collage, pull-back window).
+- Give `#behind` and `#front` `isolation:isolate`, or card z-indexes jump over the HUD.
+- She usually stands on one side of the frame: whatever should sit BEHIND the head must overlap the measured head area; everything else goes on the free side inside the TikTok safe area (section 8).
+- Doodle outline: offset 10–16 px, stroke 10, chalk alpha matrix `0 0 0 -1.5 1.55`; thinner reads as nothing.
+- Glass type: keep the face fill almost clear (.26 → .02) with the current frame as the refracted image; a white fill reads as plastic. It is a 2D/CSS fake: say so.
+- Paper cut: the ransom-note title is the label, so hide the effect name and number there.
+- Footage shorter than the effects: reuse segments, alternating wide and close shots, never the same seconds back to back. ≈ 1.2 s per effect; 1.3–1.6 s for chart grow, pull-back, paper cut and cover story.
+- Openverse can be blocked (403): deliver silent and say so; no synthesized SFX unless she asks.
+- Shots for depth effects (tell Rhara before a shoot): tripod, AE/AF lock, 3–4 s per shot, about 1 m in front of racks, head not touching the top, the free side of the frame empty, slow gestures, plus 3 s of the empty set per setup.

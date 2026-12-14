@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:DM;src:url(fonts/DMSans[opsz,wght].ttf);font-weight:100 1000}
+@font-face{font-family:Archivo;src:url(fonts/ArchivoBlack-Regular.ttf)}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:Cardo;src:url(fonts/Cardo-Regular.ttf)}
+@font-face{font-family:Cardo;src:url(fonts/Cardo-Bold.ttf);font-weight:700}
+@font-face{font-family:Cardo;src:url(fonts/Cardo-Italic.ttf);font-style:italic}
+@font-face{font-family:Bitter;src:url(fonts/Bitter[wght].ttf);font-weight:100 900}
+@font-face{font-family:Comic;src:url(fonts/ComicRelief-Bold.ttf)}
+@font-face{font-family:Gelasio;src:url(fonts/Gelasio[wght].ttf);font-weight:400 700}
+@font-face{font-family:Crimson;src:url(fonts/CrimsonText-BoldItalic.ttf);font-style:italic;font-weight:700}
+html,body{margin:0;padding:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:DM}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px}
+canvas{position:absolute;left:0;top:0}
+.g{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.abs{position:absolute}
+.card{position:absolute;overflow:hidden;border-radius:26px;border:4px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.35);background:#ddd}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+#hud{pointer-events:none}
+.ttl{position:absolute;left:0;width:1080px;text-align:center;color:var(--acc);font:800 98px/1 DM;letter-spacing:-.035em;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.sub{position:absolute;left:0;width:1080px;text-align:center;color:#fff;font:700 46px/1 DM;letter-spacing:-.02em;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.cnt{position:absolute;color:#fff;font:700 36px/1 DM;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.45);white-space:nowrap}
+.nm{position:absolute;color:var(--acc);font:800 104px/1 DM;letter-spacing:-.035em;text-shadow:0 2px 4px rgba(0,0,0,.35),0 4px 22px rgba(0,0,0,.4);white-space:nowrap}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="behind" class="L" style="isolation:isolate"></div>
+<canvas id="fg" width="1080" height="1920"></canvas>
+<div id="front" class="L" style="isolation:isolate"></div>
+<div id="hud" class="L">
+  <div id="scT" style="position:absolute;left:0;top:200px;width:1080px;height:380px;background:radial-gradient(60% 50% at 50% 50%,rgba(0,0,0,.34),rgba(0,0,0,0))"></div>
+  <div id="scB" style="position:absolute;left:0;top:1130px;width:1080px;height:420px;background:radial-gradient(58% 48% at 45% 50%,rgba(0,0,0,.4),rgba(0,0,0,0))"></div>
+  <div class="ttl" id="ttl" style="top:300px"></div>
+  <div class="sub" id="sub" style="top:404px"></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="nm" id="nm"></div>
+</div>
+</div>
+<script src="data/outline.js"></script>
+<script src="text.js"></script>
+<script src="main.js"></script>
+</body></html>

@@ -24,7 +24,10 @@ motionrendang/
 │   ├── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
 │   ├── openverse_sfx.py     # cari & download SFX rekaman asli (CC0) dari Openverse + file kredit
 │   ├── audio_scan.py        # analisis lagu/VO: BPM, beat, drop, transkrip per kata, intonasi → JSON + grafik
-│   └── matte.py             # potong orang dari video (alpha matte) buat efek depth: tulisan/kartu di belakang orang (SKILL §21)
+│   ├── matte.py             # potong orang dari video (alpha matte, --warm 150) buat efek depth (SKILL §21)
+│   ├── prep_matte.py        # frame + matte bersih + background kosong mentah
+│   ├── lama_plate.py        # isi bagian background yang selalu ketutup orang (LaMa)
+│   └── outline.py           # garis outline orang per frame (doodle boil)
 ├── vendor/
 │   └── gsap.min.js          # GSAP 3.12.5, dipakai mode sinematik (offline, tanpa CDN)
 ├── fonts/                   # Archivo Black, Anton, DM Sans, Crimson Text, Lora Italic, Montserrat (lisensi OFL)
@@ -32,6 +35,7 @@ motionrendang/
     ├── kinetic-gsap/
     │   ├── index.html               # demo mode sinematik: kinetic typography 10 detik (GSAP + aturan Bang Motion)
     │   └── logo.svg                 # placeholder logo, ganti pakai logo kamu
+    ├── depth-17/                 # 17 efek depth di footage talking head (SKILL §21), tanpa footage
     ├── footage-mix-edit/            # edit video sendiri 21 dtk: slam kata + transisi di beat → kolase halftone → foto cetak hidup (SKILL §13)
     └── igs-content-planner/         # IG Story jualan 28 dtk: UI mockup app asli, harga, CTA + placeholder logo/link
         ├── template.html + text.json + build.py   # teks diedit di text.json, lalu build.py → index.html
