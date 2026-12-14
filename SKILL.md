@@ -1,11 +1,11 @@
 ---
 name: "motionrendang"
-description: "Rhara's motion-design style: animate designs (Canva pages, product photos, text, brand) into MP4s, and make transparent/green-screen motion overlays for talking-head content. Use when asked for motionrendang, to animate a design, or for content overlays."
+description: "Rhara's motion-design style: animate designs (Canva pages, product photos, text, brand) into MP4s, make transparent/green-screen motion overlays for talking-head content, edit talking-head videos podcast-style with B-roll motion graphics, and add depth effects that put text, cards or UI behind the person. Use when asked for motionrendang, to animate a design, for content overlays, for an edit ala podcast, or for effects behind the person."
 ---
 
 # motionrendang
 
-Rhara's motion style, learned from 5 reference videos (a text-animation explainer, a fast-food product spot, a ride-app promo, and two abstract shape-morph loops). Colors, shapes and branding ALWAYS come from the user's own design/brief — never copy the references' colors or logos. What this skill carries is HOW things move, how products are shown, typography behavior, color ROLES and shape language.
+Rhara's motion style, learned from reference videos (a text-animation explainer, a fast-food product spot, a ride-app promo, two abstract shape-morph loops, and a 17-effect talking-head showcase). Colors, shapes and branding ALWAYS come from the user's own design/brief — never copy the references' colors or logos. What this skill carries is HOW things move, how products are shown, typography behavior, color ROLES and shape language.
 
 Reply to Rhara in Indonesian (casual).
 
@@ -20,7 +20,7 @@ Reply to Rhara in Indonesian (casual).
 **First run / test.** If there is no brief yet (just `/motionrendang`, "coba", "test skill ini", or someone who just installed the skill), first ask what they want to make, with an editable form widget: jenis output (animasi desain Canva/foto · overlay video talking-head · kinetic typography · bumper intro/outro · lainnya), brand/produk/topik mereka sendiri, teks utama, warna/logo, aset (upload). Build the test only from their answers. Never fill a test with a brand from `examples/`, from this repo, or from Rhara's own projects: examples only show techniques.
 
 0. **Style intake (always ask first).** Before storyboarding or building, ask Rhara with an editable form widget (skip any question she already answered in the chat):
-   - **Gaya visual** (multi-select — Rhara can tick as many as she wants and mix them across scenes; always show the full list, never only 2–3 options): Stiker/kartu ceria · Editorial minimal / font lockup (big serif/script + small sans tucked under, white, no box) · Kinetic typography slam · Caption karaoke per kata · UI/app mockup (notif, chat, poll, checklist, typing, tap) · Infografis/angka (counter, progress, split-flap, VS card, timeline) · Shape-morph/abstrak pastel · Neon/dark glow · Product showcase · Scrapbook/kolase (kertas, selotip, doodle draw-on) · Bold brand band/wipe · Lower third ala berita/dokumenter · Retro/Y2K (grain, glitch ringan).
+   - **Gaya visual** (multi-select — Rhara can tick as many as she wants and mix them across scenes; always show the full list, never only 2–3 options): Stiker/kartu ceria · Editorial minimal / font lockup (big serif/script + small sans tucked under, white, no box) · Kinetic typography slam · Caption karaoke per kata · UI/app mockup (notif, chat, poll, checklist, typing, tap) · Infografis/angka (counter, progress, split-flap, VS card, timeline) · Shape-morph/abstrak pastel · Neon/dark glow · Product showcase · Scrapbook/kolase (kertas, selotip, doodle draw-on) · Bold brand band/wipe · Lower third ala berita/dokumenter · Retro/Y2K (grain, glitch ringan) · Efek depth di footage (tulisan/kartu/UI/chart di belakang orang, outline doodle, frame break, vertigo, cover majalah — section 21).
    - **Energi gerak**: kalem · sedang · heboh.
    - **Font pairing**: Poppins full · Montserrat Black + Poppins · Archivo Black + DM Sans + serif italic aksen · serif italic besar + sans kecil (lockup) · font upload dari Rhara (TTF/OTF).
    - **Palet**: palet brand yang lagi dikerjain (minta kode warna + logo kalau belum ada) · dark mode · pastel · custom.
@@ -28,6 +28,7 @@ Reply to Rhara in Indonesian (casual).
    - **Sinkron audio**: upload VO/musik (aku scan beat, kata per kata & intonasi — section 14) · belum ada (timing perkiraan).
    - **Posisi**: upload b-roll/screenshot biar kartu nggak nutup muka.
    - **Mesin**: klasik render(t) (overlay stiker) · sinematik GSAP + Bang Motion (section 11).
+   - **Edit podcast** (kalau minta "ala podcast"): elemen multi-select — punch-in zoom tiap kalimat · caption besar karaoke per kata · split-screen B-roll · B-roll full-screen · label topik + titik REC · waveform ikut suara · frame vintage. Detail di section 20.
    Then show storyboard images, then the overlay-text form, then render.
 
 1. **Get the source.** Usually a Canva design + page numbers ("06 Okt feed hal 19–21").
@@ -39,7 +40,7 @@ Reply to Rhara in Indonesian (casual).
 2. **Rebuild the page as layers** in one HTML file (stage = page size, e.g. 1080×1350 feed, 1080×1920 story/TikTok). Text = real text with local fonts; photos = images; shapes = SVG; logo = SVG (redraw as strokes so it can draw-on if no file).
 3. **Choreograph** with the rules below; write a deterministic `render(t)` (no CSS animations/transitions).
 4. **Render** with Playwright + system Chrome, frame by frame, piped into ffmpeg (script below). 30fps. ~13s for 3 pages renders in ~25s.
-5. **Check**: render stills at key times into a contact sheet and look at them; then render the MP4 and make a 4fps tile sheet of it and look again. Fix and re-render before sending.
+5. **Check**: render stills at key times into a contact sheet and look at them; then render the MP4 and make a 4fps tile sheet of it and look again. For 9:16 TikTok/IG overlays, put the safe-area guide over the stills (section 8) — "aman di preview" is not enough. Fix and re-render before sending.
 6. **Deliver** with SendUserFile (display render). Say in a few lines: flow per scene, what was substituted (fonts, logo redraw, soft photos), what to send for HD, offer to sync to a song/tempo.
 
 For **content overlays** (text/stickers over Rhara's own videos) follow the "Overlay mode" section instead of steps 1–2; content plans usually come from the brand's content-calendar Google Sheet (ask which one; usually a tab per month with Content Plan, Hook, Script, Caption columns) — build the overlay text from the hook, script beats and caption CTA, never invent facts (e.g. which day the next episode airs).
@@ -77,7 +78,7 @@ To match a Canva font that is wider/taller than the substitute: set font-size fr
 - Scramble/decrypt (monospace, random glyphs resolve L→R), split-flap (cells flip & settle staggered; countdown 1 flip/s), draw-on (stroke-dashoffset + pen object, then fill), highlight marker (bar swipes L→R behind key phrase, rest dims), counter (count-up with expoOut then underline draws), typing with caret.
 - Slide-in from mask with horizontal motion blur for bold stacked headlines; two lines can come from opposite sides.
 - A section title can animate in the style of its own content.
-- **Highlight bars / cards behind text must be measured from the real glyphs**, never estimated from word widths (Rhara: "font sama card-nya ga presisi"). Horizontal: union of the first and last char boxes. Vertical: canvas `measureText` with the same font → `fontBoundingBoxAscent/Descent` to find the baseline inside a `line-height:1` box, then `actualBoundingBoxAscent/Descent` for the ink top/bottom. Equal padding on all sides (≈0.3em x, 0.2em y), no tilt unless asked. Keep ≥40px between the bar and the frame edge (shrink the word if needed). See `alignBar()` in `examples/igs-content-planner/template.html`. Rhara finds plain rectangles boring: offer card-free emphasis instead — brush-marker swipe, hand-drawn circle/squiggle, scattered letters (rotate/offset per char, when the word means chaos), echo outline, organic morphing blob (superellipse + sine wobble, `blobD()` in the same example), editorial serif italic + underline. Show a 6-option still grid and let her pick/mix; she chose scattered letters + blob for the hook and plain letters on blobs for product name/CTA.
+- **Highlight bars / cards behind text must be measured from the real glyphs**, never estimated from word widths (Rhara: "font sama card-nya ga presisi"). Horizontal: union of the first and last char boxes. Vertical: canvas `measureText` with the same font → `fontBoundingBoxAscent/Descent` to find the baseline inside a `line-height:1` box, then `actualBoundingBoxAscent/Descent` for the ink top/bottom. Equal padding on all sides (≈0.3em x, 0.2em y), no tilt unless asked. On 9:16 TikTok overlays keep every bar/card inside the safe area in section 8 (≥90px from the left/right edges, more beside the right rail); elsewhere keep ≥40px from the frame edge. Shrink the word if needed. See `alignBar()` in `examples/igs-content-planner/template.html`. Rhara finds plain rectangles boring: offer card-free emphasis instead — brush-marker swipe, hand-drawn circle/squiggle, scattered letters (rotate/offset per char, when the word means chaos), echo outline, organic morphing blob (superellipse + sine wobble, `blobD()` in the same example), editorial serif italic + underline. Show a 6-option still grid and let her pick/mix; she chose scattered letters + blob for the hook and plain letters on blobs for product name/CTA.
 - Measure only when it can be measured: the scene must be `display:block` during `setup()` (hidden scenes return width 0), and every font face must be loaded first (`engine/render.py` force-loads all faces; with a custom renderer, put hidden spans for each font/weight in the page). `fit()` must measure with `width:auto` — `scrollWidth` of a full-width block is never smaller than the block.
 
 ## 4. Showcase recipes
@@ -110,7 +111,7 @@ Rounded rects, pills/chips, sticker labels; thick rounded strokes/swooshes; circ
 Use when Rhara wants overlays for her own videos (TikTok/IG talking-head content for a brand she handles). Approach: commercial edit but calm — easy to watch, never dizzying.
 - Canvas 1080×1920, transparent page (`html,body{background:transparent}`), screenshot with `omit_background=True`.
 - IG Story (full-frame 1080×1920): keep text and key elements between y≈250 and y≈1580 (top = progress bar + profile, bottom = reply bar). When Rhara asks for a "dummy" or will add her own logo / link sticker later, draw dashed placeholders labelled "Tempat logo" / "Tempat link sticker" where they belong, sized for an IG link sticker (~760×220).
-- Safe zones: hook in the top third (y≈280–800), lists/tags y≈1000–1450 left-aligned, lower third ≤ y≈1600; keep x>940 between y≈900–1550 free (TikTok right rail). Remind Rhara she can move/scale the layer if it covers the face.
+- **TikTok safe area (measured Dec 2026 from Rhara's posted screenshots, iPhone).** A preview of the full 1080×1920 frame lies: on tall phones TikTok zooms the video to fill the screen and crops ≈50px off EACH side, and the UI is bigger than generic templates say. Every text, card, pill, sticker and CTA (including its shadow and any overshoot) stays inside: top ≥270px (status bar + search bar), bottom ≤ y 1480 (location tag, "Repost to followers", username, caption), left ≥90px, right ≤ x 990 above y≈900 and ≤ x 880 from y≈900 down (avatar, like, comment, save, share rail). Nothing may touch or bleed off a frame edge, not even as a design choice. A "Search this image" pill can appear mid-frame (≈y 1110–1170, x 350–730) when the video is paused, so don't park the key word there. Hook in y≈280–800, lists/tags y≈900–1450 left-aligned, lower-third CTA ends by y 1480. Before showing stills, composite the guide `assets/TikTok_SafeArea_1080x1920.png` (red = covered, green dashed = safe) over every check frame and fix anything outside the green line. Remind Rhara she can move/scale the layer if it covers the face.
 - Structure per video: label pill + hook lines (0–4.5s) → hook collapses, compact header pill stays at top → beat-by-beat cards following the script (numbered tags, do/don't cards, checklist, timer…) → CTA (follow / chat admin lower third with brand badge + pill growing out of it, address line).
 - Font trio with fixed roles: heavy display (Archivo Black) for hook lines; friendly sans (DM Sans 600–800) for labels/body/meta; bold serif italic (Crimson Text Bold Italic) for ONE emotional accent word per line in an accent color, with a butter highlight bar swiping in behind it.
 - Sticker look (ONE option, not the default): cream cards with 4px ink border + hard offset ink shadow (no blur — keeps chroma key clean), slight alternating tilt (±1–2°), gentle float. Rhara disliked every design being a card and a dark outline on every element. Ask the visual style first; card-free options: kinetic typography (text straight on the video, mixed sizes, white + palette accents, soft shadow — her pick for a 12.12 promo video), marker/highlight per line (TikTok text style), editorial lockup. Outline is her choice: none + soft shadow, dark-red, white, or ink. Red text sinks into busy shop backgrounds — keep text white/yellow there.
@@ -419,3 +420,99 @@ Tested Dec 2026: 120 BPM click track → 120.0 BPM, drop found at the right seco
 ## 19. Packs: bubble chat & bumper out
 - Bubble-chat styles: WA chat (white incoming left, typing dots, green reply right with blue ticks → magenta key), sticker card (cream card + accent "?" badge, brand-colour answer card + logo badge), TikTok comment reply (white card, avatar, heart; grey reply with the brand avatar), 3D bubble (extruded accent question with ink text, brand-colour answer). Only answers the brand approved; unanswered questions show the question only.
 - Bumper out (5s, 1080×1920) styles: Minimal (cream bg + light grain, thin rounded frame drawing on, big logo rising from a mask, address per word, small "WA" + big number), Sinematik (brand-colour gradient + grain + ghost word, logo card circle reveal, address per letter, WA pill with shine), Stiker (dotted bg, tilted logo sticker, address card + pin badge, WA pill, sparkles), 3D (parcel with logo label drops, pin lands). If the brand already has bumpers, offer those first and ask which one; show stills before generating a new one. Logo, address and WA number come from the brand's brief, never from this skill.
+
+## 20. Podcast edit (talking head → podcast-style edit with B-roll motion)
+Use when the user wants their own talking-head video (often with an SRT) edited "ala podcast". Learned from a 40 s edit (Dec 2026). The main deliverable is a full `_EDIT.mp4`; overlay files are extras.
+
+**Intake.** The podcast elements question from section 0, plus the usual visual-style multi-select, fonts, outline and bumper. A palette given "for the text": the darkest colour is the main text colour (white outline), light colours go on dark pills/cards, never straight on a white wall.
+
+**Map first.**
+- Cuts: `ffmpeg -i in.mp4 -vf "scale=270:-1,select='gt(scene,0.08)',showinfo" -f null -` (needs the default log level). Jump cuts usually sit on sentence pauses = places for zoom changes.
+- Face and free space: grid stills (lines every 100 px) at 3–4 times; note the face box, the free wall areas and the chest area.
+- Words: audio scan `--words` (section 14). If an SRT is given its text wins: align SRT tokens to the whisper words with `difflib.SequenceMatcher` on normalised words and interpolate unmatched ones inside the block's time span.
+
+**Build: one HTML page with the footage inside.** Extract every frame as JPG (`-q:v 3`); `render(t)` is async and awaits `img.decode()` of the current frame; frames past the end clamp to the last one (end hold). Layers bottom→top: split-panel bg · camera wrap (footage) · white seam · split graphics · full-screen B-roll · kinetic lockups · lower thirds · CTA · captions · topic pill.
+- Camera: keyframes `[t, scale, fx, fy, jump|ease, dur]`. Jump at every cut (alternate wide 1.0 ↔ close 1.15–1.25 around the face), eased 0.25 s punches (+5%) on emphasised words, +1.2% slow drift per shot. transform-origin = the face, so zoom never shows an edge.
+- Split-screen: shrink the camera wrap's height 1920→1000 first (expoOut 0.5 s), then move the footage up ~160 px (0.22 s later) so the face re-centres; bottom corners round to 56 px, a white seam follows the edge, the panel bg sits below. Exit in reverse. A full-screen B-roll can end by sliding its top edge down to the seam, becoming the split panel (same colour).
+- Full-screen B-roll transitions, a different one per cut: radial wipe from a corner, iris with a white ring, panel pushing up from the bottom, whip-pan with horizontal motion blur, slide down with blur.
+- B-roll graphics come from the script, one idea per beat: money runs out → calendar counting up + draining bar + rubber stamp; "second income" → kinetic lockup; job title → lower third with icon badge; "no need to go to the store" → store badge + X stamp that morphs into a phone; online wholesale → boxes flying out of the phone; store name → logo card reveal; catalogue → product photos in a scrolling row + pointer taps with ripple + check; order by chat → chat mockup (image bubble, skeleton bubbles, typing dots, ticks); goods arrive → parcel drop with bounce and squash; CTA → stacked card.
+- Topic pill: blinking REC dot, topic typed in, 7 waveform bars driven by per-frame STFT band energy (log, normalised to the 97th percentile).
+- Product photos: ask for the brand's catalogue photos and use them as portrait 4:5 tiles in a scrolling row (3 visible + pagination dots), not crops of the footage.
+- A logo always sits on white (card or badge), centred with flex; verify on a still by measuring the ink margins (left ≈ right, top ≈ bottom).
+- Stamps (HABIS, SOLD…) look like real rubber stamps: white card, dark double border (outer solid, inner dashed), text centred from measured glyphs, tilt about −7°; slam in from 1.9× with a spring, the thing under it shakes, small ticks burst out.
+
+**Captions + kinetic without doubles.**
+- Chunks of ≤3 words / ≤15 chars; the active-word pill (measured from glyphs, section 3) slides from word to word, and the active word changes colour only when the pill arrives (spring > 0.6).
+- Every kinetic lockup or full-screen title is a caption-hide window `[a,b]`. A chunk that starts inside a window more than 0.3 s before its end is dropped (its words are already on screen); a chunk that starts in the last 0.3 s waits for `b` and pops in then. Kinetic exits are short (≤0.3 s) and finish before `b`. Check the frame right after every window for doubled text.
+- Caption y follows the layout: chest (~1250) normally, ~1150 under a lower third, inside the video (~885) during split, ~1300 over full-screen B-roll.
+
+**Placement.** Text never covers the face. The CTA goes into the empty wall beside the speaker (measure it on a grid still at the final zoom; ease the end zoom down so the space stays free), stacked vertically: logo badge → kicker + name card → address (2 lines) → phone number. An arrow to the profile avatar that would cross the face is replaced by a red heart popping on the like icon (estimated ≈ x 986, y 1012 on 1080×1920, below the avatar; say it is an estimate).
+
+**Bugs met (check for them).**
+- Animating a wrapper's width while measuring its child every frame creates a feedback loop and the width sticks at 0. Stills looked fine; only the sequential render broke. Set the wrapper to `auto` before measuring, or measure once in setup.
+- A `fit()` that clears the inline font-size falls back to 16 px: keep the original size in `dataset`.
+- Measure only after `document.fonts.load(...)` for every face.
+- Stills always start from a fresh state, so also render 5–7 consecutive stills through every animated element in one session before the full render.
+- No local web server or browser-security flags (they were refused): embed the fonts as base64 in a CSS file and the data as `data.js` (`window.D=…`), then open the page from file://.
+
+**Deliver.** `_EDIT.mp4` with the user's audio (`apad` + `-t`, ~1.3 s hold at the end when there is no bumper so the address can be read), plus `_GREENSCREEN.mp4` and `_ALPHA.mov` with the graphics only; say that zoom and split exist only in the EDIT. Render the EDIT (JPEG frames) and the overlay (PNG, omit_background) in parallel: ~2.5 min each for 41 s. Check with a 2 fps tile sheet of the EDIT. Send the EDIT as soon as it is ready and the overlays after.
+
+## 21. Depth effects on talking-head footage (person matte)
+Learned Dec 2026 from a 9:16 showcase reel: 17 effects on one talking-head take, ~1.1 s each. Twelve of them put graphics BETWEEN the background and the person (text, cards, UI behind the head; an outline around the body), and that is what makes them look expensive. Ignore the reel's branding, its creator and the TikTok end card. Combine with section 20 when the whole video is edited.
+
+**Matte first.** `engine/matte.py` (RobustVideoMatting MobileNetV3, ONNX on CPU). Setup: `pip install --break-system-packages onnxruntime opencv-python-headless`; model `rvm_mobilenetv3_fp32.onnx` (15 MB) from the GitHub release `PeterL1n/RobustVideoMatting` v1.0.0 (`https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx`, needs github.com allowed). Output = grayscale alpha video (white = person); recurrent states keep it from flickering.
+- `--dr` sets the internal size: aim for about 700 px on the long side (0.36 for 1920 tall, 0.7 for 1024 tall). Tested on a 576×1024 clip: dr 0.375 lost dark legs on a dark floor (14 fps); dr 0.7 kept the whole body (4.5 fps). Expect ~2–5 fps at 1080×1920, so run it in the background while building.
+- Check a 4-still grid of the matte before building. Head + shoulders must be clean for behind-the-head effects; the whole body for outlines and cut-outs. Text burned into the source shows up as holes: use the raw footage.
+- Cut-outs: `ffmpeg -i in.mp4 -i alpha.mp4 -filter_complex "[1]format=gray,gblur=sigma=1[a];[0][a]alphamerge" cut/%05d.png` next to the JPG frames (section 20, async render awaiting `img.decode()`). Page layers: footage → graphics BEHIND → cut-out → graphics IN FRONT (labels, captions, counter, away from the face). Decide front/back per element.
+- Background without the person (vertigo, moving the person): ask for 2–3 s of the empty set (clean plate); otherwise `cv2.inpaint` with the dilated matte, or hide the hole with blur.
+- If github.com is blocked or the matte fails, say so and offer the effects that need no matte (digital zoom, zoom-through, pull-back, phone mockup, checklist on free wall).
+
+```python
+# matte.py — python3 -I matte.py in.mp4 alpha.mp4 [--dr 0.36] [--ss 0] [--t 0] [--model rvm_mobilenetv3_fp32.onnx]
+import sys, subprocess, json, numpy as np, onnxruntime as ort, time
+a = sys.argv; src, out = a[1], a[2]
+opt = lambda k, d: a[a.index(k)+1] if k in a else d
+ss, tt, dr = opt('--ss','0'), opt('--t','0'), float(opt('--dr','0.36'))
+model = opt('--model', 'rvm_mobilenetv3_fp32.onnx')
+info = json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-of','json',src],capture_output=True,text=True).stdout)['streams'][0]
+W, H, fps = info['width'], info['height'], info['r_frame_rate']
+rd = subprocess.Popen(['ffmpeg','-v','error','-ss',ss] + (['-t',tt] if tt!='0' else []) + ['-i',src,'-f','rawvideo','-pix_fmt','rgb24','-'], stdout=subprocess.PIPE)
+wr = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','gray','-s',f'{W}x{H}','-r',fps,'-i','-','-c:v','libx264','-crf','12','-pix_fmt','yuv420p',out], stdin=subprocess.PIPE)
+so = ort.SessionOptions(); so.intra_op_num_threads = 2
+s = ort.InferenceSession(model, so, providers=['CPUExecutionProvider'])
+rec = [np.zeros([1,1,1,1], np.float32)]*4; drr = np.array([dr], np.float32); n = 0; t0 = time.time()
+while True:
+    b = rd.stdout.read(W*H*3)
+    if len(b) < W*H*3: break
+    x = np.frombuffer(b, np.uint8).reshape(H,W,3).transpose(2,0,1)[None].astype(np.float32)/255
+    fgr, pha, *rec = s.run(None, {'src':x,'r1i':rec[0],'r2i':rec[1],'r3i':rec[2],'r4i':rec[3],'downsample_ratio':drr})
+    wr.stdin.write((pha[0,0]*255+.5).clip(0,255).astype(np.uint8).tobytes()); n += 1
+wr.stdin.close(); wr.wait()
+print(f'{n} frames {W}x{H} in {time.time()-t0:.1f}s')
+```
+
+**Showcase / listicle format.**
+- HUD: title lockup at the top (big accent line + small white line under it); small white counter + effect name big in the accent color at chest height. The label jumps to free space when the effect needs it (left column, inline between two panels, inside a window). A counter like "01/17" is numbering: ask Rhara before using it.
+- One effect per ~1.0–1.3 s, cut on the speech phrases (pauses from the audio scan, section 14); the label switches hard on the cut. The title leaves once with a blur-out during a big transition and the rest runs without it.
+- Ending: two-line caption lockups (small white connector line + big accent punch line that unblurs in), lifted to the top when a UI mockup takes the middle. CTA: profile mockup → comments sheet slides up → keyword typed and sent → back to profile, Follow → Following. Generic UI, no real app logo.
+
+**Effect recipes** (measured from the reel; ✓ = needs the matte):
+1. Orbit ✓ — 5–6 phone-shaped cards (thin white rim, clip or screenshot inside) spring out from behind the body (scale 0.3→1, expoOut 0.25 s, stagger 0.04 s) and drift around the torso on a tilted ellipse (~0.15 turn/s). Per card angle θ: x = cx + Rx·cosθ, y = cy + Ry·sinθ, scale 0.75 + 0.3·sinθ; back cards (sinθ < 0) dimmer, slightly blurred and under the cut-out, front cards over it.
+2. Couch wall ✓ — the wall behind the speaker fills with a grid of video tiles/photos (pop in staggered 0.03 s within ~0.25 s), then the grid creeps upward slowly. Clip the grid with a hand-placed "wall" polygon (above the furniture line); it sits under the cut-out.
+3. UI world ✓ — the background is replaced by a light app page that drops from the top like a curtain (~0.3 s expoOut, soft bottom edge); a prompt box glides into place and the request types in with a caret; the person stays in front.
+4. Frame break ✓ — the frame shrinks into a phone-shaped card (glass rim highlight, rotateY 6–10°) over a blurred, darker copy of the footage; the cut-out is drawn again on top, clipped to the card PLUS everything above the card's top edge, so the head breaks out of the frame.
+5. Digital zoom — punch-in 1→1.6 on the face, cubicInOut ~0.8 s, origin at the face.
+6. Phone mockup — a dark phone swings in from the right edge (rotate ~25°→8°, motion blur, backOut ~0.35 s) and stays tilted beside the head; on screen a task card ticks item by item and its button turns into the accent "Done" with a ripple ring.
+7. Checklist — dark glass card on free wall beside the head: header with "0 of 3" + a 3-segment progress bar, 3 rows with circle checkboxes and one accent word each; every ~0.3 s a circle fills, the tick draws, counter and segment update.
+8. Headline wall ✓ — 5–7 mixed cards (serif headline paper, social post, search bar that types, sticky note, handwritten quote) pop in 0.1 s apart with ±3–6° tilt behind the head; a marker bar swipes behind one key word; a dark overlay dims the footage ~15% while they are up (overlay, not grading).
+9. Zoom-through cut — the outgoing shot zooms fast into a dark spot (expoIn ~0.25 s, scale 1→6, growing radial zoom blur) until black for 2–3 frames; the next shot comes out of the same point (scale ~4→1, expoOut ~0.3 s, streaks fading). Radial blur = 8–12 copies scaled 1…1+k around the point, averaged on a canvas.
+10. Chart grow ✓ — faint grid on the wall; a line chart draws behind the head: flat white part with dots (each lands with a ring pulse, a glowing head leads the line, a dashed leader runs ahead) ~0.25 s, then the line turns accent and climbs to the top-right with a gradient fill underneath (~0.3 s), peak dot with ripples; a thin vertical guide with a small diamond marks the peak just before. Darken with a vignette overlay, never grade the footage.
+11. Pull-back reveal — the full frame shrinks (expoInOut ~0.4 s) into an editor window (title-bar dots + name) on a light vignetted backdrop; under it a timeline with a waveform and a playhead filling in accent; a "working on" steps panel slides in from the left over the window, steps go spinner → check.
+12. Green screen ✓ — the cut-out moves to the bottom half on a dark flat background; the top half holds another clip/photo in a rounded card that unblurs in (blur 20→0, ~0.25 s); label inline between them.
+13. Paper cut ✓ — a torn-paper edge wipes in from the left (~0.15 s); collage ground (torn kraft, a yellow strip, grid paper, paper texture); the person as a sticker (thick white outline from the dilated matte + paper shadow); crayon scribbles, X marks and loops; title in ransom-note letters, each on its own paper square (own color, font and tilt), slamming in 0.08 s apart, a tape strip and a hand-drawn underline. 12 fps stepped clock (section 13).
+14. Doodle boil ✓ — a rough chalk outline ~12 px outside the person draws on (~0.3 s), doodles draw on around the head (4-point star, small sparkles, a heart that gets a scribble fill, emphasis ticks), and every line boils. Build: `cv2.findContours` on the matte, smooth and offset the points, one SVG path per frame; chalk = `feTurbulence` + `feDisplacementMap` (scale 2–4) + a grainy stroke; boil = change the turbulence seed every 1/12 s (cycle 3 seeds).
+15. Vertigo ✓ — dolly zoom: the person stays the same size while the background plate grows 1→1.3 (sineInOut over the whole shot, origin behind the head). Needs the clean or inpainted plate.
+16. Cover story ✓ — magazine cover: a hairline frame draws around the edges; the masthead in big high-contrast serif rises letter by letter from a line mask BEHIND the head (stagger ~0.04 s); small tracked caps cover lines with short rules on both sides; bottom-left kicker + big italic serif headline with a line reveal; the label moves to the left column.
+17. Glass type ✓ — a big extruded glass word mounted on the wall behind the head, in the wall's perspective, refracting the wall, bright rim, soft shadow on the wall, fading/rising in ~0.3 s. Build in Three.js (section 16): extruded text, MeshPhysicalMaterial (transmission 1, roughness ~0.05, thickness ~0.5, ior 1.45) with the footage frame as the scene background so it refracts the wall; render with alpha under the cut-out; shadow = blurred dark copy offset down. (Not test-rendered yet.)
+
+Tested Dec 2026: the matte at both dr values, text behind the head and an outline around the person, on stills. Effects 1–17 are measured recipes: render a still grid of each new one and show it before the full render.

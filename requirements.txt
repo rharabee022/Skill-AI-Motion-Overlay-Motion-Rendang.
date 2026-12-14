@@ -5,3 +5,6 @@ librosa>=0.10
 soundfile>=0.12
 faster-whisper>=1.0
 matplotlib>=3.7
+# person matte (engine/matte.py) — model: rvm_mobilenetv3_fp32.onnx from github.com/PeterL1n/RobustVideoMatting releases v1.0.0
+onnxruntime>=1.16
+opencv-python-headless>=4.8

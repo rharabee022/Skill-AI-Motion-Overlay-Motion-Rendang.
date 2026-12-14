@@ -5,6 +5,7 @@ Skill motion design punya Rhara. Dipakai buat:
 - **Animasi desain**: halaman Canva, foto produk, teks, dan brand jadi video MP4 (kinetic type, product showcase, transisi brand).
 - **Overlay konten**: teks, stiker, dan emoji yang bergerak di atas video talking-head (TikTok/IG), dalam versi green screen, preview, dan transparan.
 - **Sound effect**: pop, swoosh, ding, dan detak timer yang disintesis sendiri (bebas hak cipta).
+- **Efek depth**: tulisan, kartu, UI atau chart di belakang orang, outline doodle, frame break, vertigo, cover majalah (17 resep di SKILL §21). Orangnya dipotong otomatis pakai `engine/matte.py`.
 - **"Dengerin" audio**: baca BPM, titik beat, bagian drop, kata per kata dari VO, jeda, dan kata yang diucapkan lebih tinggi/keras, biar animasi pas sama lagu dan suara.
 
 Semua video dirender dari halaman HTML. Tiap frame difoto pakai Chrome, lalu disatukan jadi video oleh ffmpeg.
@@ -22,7 +23,8 @@ motionrendang/
 │   ├── render.py            # render HTML → MP4 / green screen / preview / MOV transparan / still
 │   ├── sfx.py               # bikin sound effect dari daftar event JSON, bisa langsung digabung ke video
 │   ├── openverse_sfx.py     # cari & download SFX rekaman asli (CC0) dari Openverse + file kredit
-│   └── audio_scan.py        # analisis lagu/VO: BPM, beat, drop, transkrip per kata, intonasi → JSON + grafik
+│   ├── audio_scan.py        # analisis lagu/VO: BPM, beat, drop, transkrip per kata, intonasi → JSON + grafik
+│   └── matte.py             # potong orang dari video (alpha matte) buat efek depth: tulisan/kartu di belakang orang (SKILL §21)
 ├── vendor/
 │   └── gsap.min.js          # GSAP 3.12.5, dipakai mode sinematik (offline, tanpa CDN)
 ├── fonts/                   # Archivo Black, Anton, DM Sans, Crimson Text, Lora Italic, Montserrat (lisensi OFL)
